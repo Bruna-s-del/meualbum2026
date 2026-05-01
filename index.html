@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum Copa 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #f5a623;
+    --accent2: #3b82f6;
+    --text: #e8edf5;
+    --text2: #8a9bb8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --card-bg: #141d2e;
+    --tab-active: #f5a623;
+  }
+  [data-theme="light"] {
+    --bg: #f0f4ff;
+    --surface: #ffffff;
+    --surface2: #e8edf8;
+    --border: #d1daf0;
+    --text: #0a0e1a;
+    --text2: #4a5a7a;
+    --card-bg: #ffffff;
+    --surface: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 56px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--text2); font-size: 1rem; }
+  .logo-by {
+    font-family: 'Georgia', serif;
+    font-size: 0.72rem;
+    color: var(--text2);
+    letter-spacing: 1px;
+    font-style: italic;
+    font-weight: normal;
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .footer-sep { width: 1px; height: 16px; background: var(--border); }
+  .footer-by {
+    font-family: 'Georgia', serif;
+    font-size: 0.72rem;
+    color: var(--text2);
+    font-style: italic;
+  }
+  .footer-copy {
+    font-size: 0.7rem;
+    color: var(--text2);
+    opacity: 0.6;
+    letter-spacing: 0.5px;
+  }
+
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  .counter-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  .counter-badge strong { color: var(--accent); }
+
+  .theme-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .theme-btn:hover { background: var(--border); }
+
+  .notify-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .notify-btn:hover { opacity: 0.85; }
+  .notify-btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 14px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    text-transform: uppercase;
+  }
+  .tab.active { color: var(--tab-active); border-bottom-color: var(--tab-active); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 20px; max-width: 1100px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* SEARCH / FILTER */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent2); }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+
+  /* GROUPS */
+  .group-section { margin-bottom: 32px; }
+  .group-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--text2);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-header span { color: var(--accent); }
+
+  /* TEAM CARD */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .team-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .team-card.completed { border-color: var(--green); }
+  .team-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--surface2);
+    cursor: pointer;
+    user-select: none;
+  }
+  .team-name-row { display: flex; align-items: center; gap: 10px; }
+  .team-flag { font-size: 1.4rem; }
+  .team-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+  .team-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text2);
+  }
+  .progress-bar {
+    width: 60px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s;
+  }
+  .team-card.completed .progress-fill { background: var(--green); }
+  .complete-badge {
+    display: none;
+    font-size: 0.7rem;
+    background: var(--green);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .team-card.completed .complete-badge { display: inline; }
+
+  /* STICKERS */
+  .sticker-grid {
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+  }
+  .sticker {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.6rem;
+    color: var(--text2);
+    text-align: center;
+    padding: 2px;
+    position: relative;
+    user-select: none;
+  }
+  .sticker:hover { border-color: var(--accent2); transform: scale(1.05); }
+  .sticker.pasted {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+  .sticker.special {
+    border-color: #a855f7;
+  }
+  .sticker.special.pasted {
+    background: #a855f7;
+    border-color: #a855f7;
+    color: #fff;
+  }
+  .sticker-code {
+    font-weight: 700;
+    font-size: 0.65rem;
+    line-height: 1;
+  }
+  .sticker-name {
+    font-size: 0.5rem;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-align: center;
+  }
+  .rep-btn {
+    position: absolute;
+    top: 1px; right: 2px;
+    font-size: 0.6rem;
+    font-weight: 900;
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    border-radius: 50%;
+    width: 13px; height: 13px;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+    transition: background 0.15s;
+  }
+  .rep-btn:hover { background: #ef4444; }
+
+  /* REPETIDAS TAB */
+  .repeated-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .repeated-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .repeated-info { flex: 1; }
+  .repeated-code { font-weight: 700; font-size: 0.9rem; }
+  .repeated-name { font-size: 0.8rem; color: var(--text2); }
+  .qty-control { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+
+  .share-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .share-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex; align-items: center; gap: 7px;
+    transition: all 0.2s;
+  }
+  .share-btn.whatsapp:hover { background: #25d366; border-color: #25d366; color: #fff; }
+  .share-btn.email-share:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+  /* JOGOS TAB */
+  .match-list { display: flex; flex-direction: column; gap: 12px; }
+  .match-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .match-date { font-size: 0.78rem; color: var(--text2); margin-bottom: 8px; }
+  .match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .match-team {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .match-team.away { flex-direction: row-reverse; text-align: right; }
+  .match-score {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 4px 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .match-venue { font-size: 0.75rem; color: var(--text2); margin-top: 8px; }
+
+  /* CLASSIFICAÇÃO */
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .group-table {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .group-table-header {
+    background: var(--surface2);
+    padding: 10px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .standings-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .standings-table th {
+    padding: 6px 10px;
+    text-align: center;
+    color: var(--text2);
+    font-weight: 600;
+    background: var(--surface);
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+  }
+  .standings-table th:first-child { text-align: left; padding-left: 14px; }
+  .standings-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .standings-table td:first-child { text-align: left; padding-left: 14px; }
+  .standings-table tr:hover td { background: var(--surface2); }
+  .qual { color: var(--green); font-weight: 700; }
+  .pts { font-weight: 700; color: var(--accent); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .stat-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .stat-chip .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-chip .lbl { font-size: 0.72rem; color: var(--text2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* LOADING */
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text2);
+    font-size: 0.9rem;
+  }
+
+  /* CONFETTI */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.3s;
+    z-index: 1000;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 600px) {
+    .team-grid { grid-template-columns: 1fr; }
+    header { height: auto; padding: 8px 12px; flex-wrap: wrap; }
+    .notify-btn { display: none; }
+  }
+
+  /* CONFIG TAB */
+  .config-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .config-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .config-desc {
+    font-size: 0.82rem;
+    color: var(--text2);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .config-field { margin-bottom: 10px; }
+  .config-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .config-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .config-input:focus { border-color: var(--accent2); }
+  .config-btn {
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+  }
+  .config-btn:hover { opacity: 0.85; }
+  .config-btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .config-btn.danger { background: var(--red); }
+  .config-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+  .toggle-switch { position: relative; width: 44px; height: 24px; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0;
+    background: var(--border);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-slider:before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle-switch input:checked + .toggle-slider { background: var(--accent2); }
+  .toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); }
+  .danger-zone { border-color: var(--red); }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<header>
+  <div class="logo">COPA 2026 <span>álbum</span><span class="logo-by">by W.Marcondes</span></div>
+  <div class="header-right">
+    <div class="counter-badge" id="global-counter">
+      <strong id="cnt-pasted">0</strong> / <span id="cnt-total">980</span> coladas
+    </div>
+    <button class="theme-btn" id="theme-toggle" title="Alternar tema">🌙</button>
+    <button class="notify-btn" id="notify-btn" onclick="sendNotification()" style="display:none">📧 Notificar</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-tab="figurinhas">⚽ Figurinhas</div>
+  <div class="tab" data-tab="repetidas">🔁 Repetidas</div>
+  <div class="tab" data-tab="jogos">📅 Próximos Jogos</div>
+  <div class="tab" data-tab="grupos">🏆 Classificação</div>
+  <div class="tab" data-tab="config" id="tab-btn-config" style="display:none">⚙️ Configurações</div>
+</div>
+
+<!-- TAB: FIGURINHAS -->
+<div class="tab-content active" id="tab-figurinhas">
+  <div class="stats-bar">
+    <div class="stat-chip">
+      <div class="num" id="stat-pasted">0</div>
+      <div class="lbl">Coladas</div>
+    </div>
+    <div class="stat-chip">
+      <div class="num" id="stat-missing">980</div>
+      <div class="lbl">Faltando</div>
+    </div>
+    <div class="stat-chip">
+      <div class="num" id="stat-teams">0</div>
+      <div class="lbl">Seleções completas</div>
+    </div>
+    <div class="stat-chip">
+      <div class="num" id="stat-pct">0%</div>
+      <div class="lbl">Completo</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input class="search-input" type="text" id="search-teams" placeholder="🔍 Buscar seleção ou figurinha...">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="missing">Faltando</button>
+    <button class="filter-btn" data-filter="pasted">Coladas</button>
+    <button class="filter-btn" data-filter="incomplete">Seleções incompletas</button>
+  </div>
+
+  <div id="sticker-groups"></div>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="footer-title">COPA 2026</span><div class="footer-sep"></div><span class="footer-by">by W.Marcondes</span></div>
+    <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+  </footer>
+</div>
+
+<!-- TAB: REPETIDAS -->
+<div class="tab-content" id="tab-repetidas">
+  <div class="share-row">
+    <button class="share-btn whatsapp" onclick="shareWhatsApp('repetidas')">💬 Compartilhar no WhatsApp</button>
+    <button class="share-btn email-share" onclick="shareEmail('repetidas')">✉️ Compartilhar por Email</button>
+  </div>
+
+  <div class="toolbar" style="margin-bottom:16px;">
+    <input class="search-input" id="rep-search" placeholder="🔍 Buscar código ou nome..." style="max-width:220px;">
+    <select class="search-input" id="rep-team-select" style="max-width:200px;">
+      <option value="">Todas as seleções</option>
+    </select>
+    <button class="filter-btn active" style="background:var(--accent);color:#000;border-color:var(--accent);" onclick="openAddRepeated()">+ Adicionar repetida</button>
+  </div>
+
+  <div id="repeated-list" class="repeated-grid"></div>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="footer-title">COPA 2026</span><div class="footer-sep"></div><span class="footer-by">by W.Marcondes</span></div>
+    <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+  </footer>
+</div>
+
+<!-- MODAL ADD REPEATED -->
+<div id="modal-rep" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;width:90%;max-width:420px;max-height:80vh;overflow-y:auto;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:14px;letter-spacing:1px;">ADICIONAR REPETIDA</div>
+    <input class="search-input" id="modal-search" placeholder="🔍 Buscar figurinha colada..." oninput="renderModalList()" style="margin-bottom:12px;">
+    <div id="modal-list" style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto;"></div>
+    <button class="config-btn secondary" onclick="closeAddRepeated()" style="margin-top:14px;">Fechar</button>
+  </div>
+</div>
+
+<!-- TAB: JOGOS -->
+<div class="tab-content" id="tab-jogos">
+  <div class="toolbar" style="margin-bottom:16px;">
+    <button class="filter-btn active" data-jfilter="all">Todos</button>
+    <button class="filter-btn" data-jfilter="upcoming">Próximos</button>
+    <button class="filter-btn" data-jfilter="played">Jogados</button>
+    <input class="search-input" id="match-search" placeholder="🔍 Buscar seleção..." style="max-width:200px;">
+  </div>
+  <div id="matches-container" class="match-list"></div>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="footer-title">COPA 2026</span><div class="footer-sep"></div><span class="footer-by">by W.Marcondes</span></div>
+    <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+  </footer>
+</div>
+
+<!-- TAB: CLASSIFICAÇÃO -->
+<div class="tab-content" id="tab-grupos">
+  <div id="standings-container" class="groups-grid"></div>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="footer-title">COPA 2026</span><div class="footer-sep"></div><span class="footer-by">by W.Marcondes</span></div>
+    <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+  </footer>
+</div>
+
+<!-- TAB: CONFIGURAÇÕES -->
+<div class="tab-content" id="tab-config">
+  <div style="max-width:600px;">
+
+    <div class="config-section">
+      <div class="config-title">🎨 Aparência</div>
+      <div class="config-row">
+        <span>Tema escuro</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="cfg-theme" onchange="toggleThemeCfg(this)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <div class="config-title">📧 Notificação de acesso</div>
+      <div class="config-desc">Receba um email quando alguém acessar o site. Precisa criar conta gratuita em <a href="https://emailjs.com" target="_blank" style="color:var(--accent2)">emailjs.com</a>.</div>
+      <div class="config-field">
+        <label>Service ID</label>
+        <input class="config-input" id="cfg-service" placeholder="service_xxxxxxx">
+      </div>
+      <div class="config-field">
+        <label>Template ID</label>
+        <input class="config-input" id="cfg-template" placeholder="template_xxxxxxx">
+      </div>
+      <div class="config-field">
+        <label>Public Key</label>
+        <input class="config-input" id="cfg-pubkey" placeholder="sua_public_key">
+      </div>
+      <div class="config-field">
+        <label>Seu email</label>
+        <input class="config-input" id="cfg-email" placeholder="seu@email.com" type="email">
+      </div>
+      <button class="config-btn" onclick="saveEmailConfig()">💾 Salvar configurações de email</button>
+      <button class="config-btn secondary" onclick="testEmail()">📤 Testar envio</button>
+    </div>
+
+    <div class="config-section">
+      <div class="config-title">💾 Backup do progresso</div>
+      <div class="config-desc">Exporte seu progresso para um arquivo e importe em outro dispositivo.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="config-btn" onclick="exportData()">⬇️ Exportar progresso</button>
+        <button class="config-btn secondary" onclick="document.getElementById('import-file').click()">⬆️ Importar progresso</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(this)">
+      </div>
+    </div>
+
+    <div class="config-section danger-zone">
+      <div class="config-title" style="color:var(--red)">⚠️ Zona de perigo</div>
+      <div class="config-desc">Estas ações não podem ser desfeitas.</div>
+      <button class="config-btn danger" onclick="resetAlbum()">🗑️ Resetar álbum inteiro</button>
+    </div>
+
+    <div class="config-section">
+      <div class="config-title">ℹ️ Sobre</div>
+      <div class="config-desc">
+        Álbum Copa do Mundo 2026 — versão 1.0<br>
+        980 figurinhas · 48 seleções · Grupos A–L<br>
+        Dados salvos localmente no seu navegador.
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="footer-title">COPA 2026</span><div class="footer-sep"></div><span class="footer-by">by W.Marcondes</span></div>
+    <span class="footer-copy">© 2026 · Todos os direitos reservados</span>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// DADOS: 48 SELEÇÕES + JOGADORES (Copa 2026)
+// ============================================================
+const ALBUM = [
+  // ---- PÁGINAS ESPECIAIS ----
+  {
+    group: 'ESPECIAIS',
+    team: 'Abertura & Torneio',
+    flag: '🏆',
+    stickers: [
+      {code:'FWC1', name:'Capa'},
+      {code:'FWC2', name:'Troféu FIFA'},
+      {code:'FWC3', name:'Logo Copa'},
+      {code:'FWC4', name:'Sede EUA'},
+      {code:'FWC5', name:'Sede México'},
+      {code:'FWC6', name:'Sede Canadá'},
+      {code:'FWC7', name:'Est. MetLife'},
+      {code:'FWC8', name:'Est. SoFi'},
+      {code:'FWC9', name:'Est. Dallas'},
+      {code:'FWC10', name:'Est. LA'},
+      {code:'FWC11', name:'Est. SF'},
+      {code:'FWC12', name:'Est. Seattle'},
+      {code:'FWC13', name:'Est. Boston'},
+      {code:'FWC14', name:'Est. Philly'},
+      {code:'FWC15', name:'Est. Miami'},
+      {code:'FWC16', name:'Est. Houston'},
+      {code:'FWC17', name:'Est. Kansas'},
+      {code:'FWC18', name:'Est. Atlanta'},
+      {code:'FWC19', name:'Est. Vancouver'},
+      {code:'FWC20', name:'Est. Toronto'},
+      {code:'FWC21', name:'Est. CDMX'},
+      {code:'FWC22', name:'Est. Guadalajara'},
+      {code:'FWC23', name:'Est. Monterrey'},
+    ]
+  },
+  // ---- GRUPO A ----
+  {
+    group: 'GRUPO A',
+    team: 'México',
+    flag: '🇲🇽',
+    stickers: [
+      {code:'MEX1',name:'Escudo',special:true},
+      {code:'MEX2',name:'L. Malagón'},
+      {code:'MEX3',name:'J. Vásquez'},
+      {code:'MEX4',name:'J. Sánchez'},
+      {code:'MEX5',name:'C. Montes'},
+      {code:'MEX6',name:'J. Gallardo'},
+      {code:'MEX7',name:'I. Reyes'},
+      {code:'MEX8',name:'D. Lainez'},
+      {code:'MEX9',name:'C. Rodríguez'},
+      {code:'MEX10',name:'E. Álvarez'},
+      {code:'MEX11',name:'O. Pineda'},
+      {code:'MEX12',name:'M. Ruiz'},
+      {code:'MEX13',name:'É. Sánchez'},
+      {code:'MEX14',name:'H. Lozano'},
+      {code:'MEX15',name:'S. Giménez'},
+      {code:'MEX16',name:'R. Jiménez'},
+      {code:'MEX17',name:'A. Vega'},
+      {code:'MEX18',name:'R. Alvarado'},
+      {code:'MEX19',name:'C. Huerta'},
+      {code:'MEX20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO A',
+    team: 'África do Sul',
+    flag: '🇿🇦',
+    stickers: [
+      {code:'RSA1',name:'Escudo',special:true},
+      {code:'RSA2',name:'R. Williams'},
+      {code:'RSA3',name:'S. Chaine'},
+      {code:'RSA4',name:'A. Modiba'},
+      {code:'RSA5',name:'S. Kabini'},
+      {code:'RSA6',name:'M. Mbokazi'},
+      {code:'RSA7',name:'K. Ndamane'},
+      {code:'RSA8',name:'S. Ngezana'},
+      {code:'RSA9',name:'K. Mudau'},
+      {code:'RSA10',name:'N. Sibisi'},
+      {code:'RSA11',name:'T. Mokoena'},
+      {code:'RSA12',name:'T. Mbatha'},
+      {code:'RSA13',name:'B. Aubaas'},
+      {code:'RSA14',name:'Y. Sithole'},
+      {code:'RSA15',name:'S. Mbule'},
+      {code:'RSA16',name:'L. Foster'},
+      {code:'RSA17',name:'I. Rayners'},
+      {code:'RSA18',name:'M. Nkota'},
+      {code:'RSA19',name:'O. Appolis'},
+      {code:'RSA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO A',
+    team: 'Coreia do Sul',
+    flag: '🇰🇷',
+    stickers: [
+      {code:'KOR1',name:'Escudo',special:true},
+      {code:'KOR2',name:'H. Jo'},
+      {code:'KOR3',name:'S. Kim'},
+      {code:'KOR4',name:'M. Kim'},
+      {code:'KOR5',name:'Y. Cho'},
+      {code:'KOR6',name:'Y. Seol'},
+      {code:'KOR7',name:'H. Lee'},
+      {code:'KOR8',name:'T. Lee'},
+      {code:'KOR9',name:'M. Lee'},
+      {code:'KOR10',name:'J. Lee'},
+      {code:'KOR11',name:'I. Hwang'},
+      {code:'KOR12',name:'K. Lee'},
+      {code:'KOR13',name:'S. Paik'},
+      {code:'KOR14',name:'J. Castrop'},
+      {code:'KOR15',name:'D. Lee'},
+      {code:'KOR16',name:'G. Cho'},
+      {code:'KOR17',name:'H. Son'},
+      {code:'KOR18',name:'H. Hwang'},
+      {code:'KOR19',name:'H. Oh'},
+      {code:'KOR20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO A',
+    team: 'Rep. Tcheca',
+    flag: '🇨🇿',
+    stickers: [
+      {code:'CZE1',name:'Escudo',special:true},
+      {code:'CZE2',name:'M. Kovář'},
+      {code:'CZE3',name:'J. Staněk'},
+      {code:'CZE4',name:'L. Krejčí'},
+      {code:'CZE5',name:'V. Coufal'},
+      {code:'CZE6',name:'J. Zelený'},
+      {code:'CZE7',name:'T. Holeš'},
+      {code:'CZE8',name:'D. Zima'},
+      {code:'CZE9',name:'M. Sadílek'},
+      {code:'CZE10',name:'L. Provod'},
+      {code:'CZE11',name:'L. Červ'},
+      {code:'CZE12',name:'T. Souček'},
+      {code:'CZE13',name:'P. Šulc'},
+      {code:'CZE14',name:'M. Vydra'},
+      {code:'CZE15',name:'V. Kušej'},
+      {code:'CZE16',name:'T. Chorý'},
+      {code:'CZE17',name:'V. Černý'},
+      {code:'CZE18',name:'A. Hložek'},
+      {code:'CZE19',name:'P. Schick'},
+      {code:'CZE20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO B ----
+  {
+    group: 'GRUPO B',
+    team: 'Canadá',
+    flag: '🇨🇦',
+    stickers: [
+      {code:'CAN1',name:'Escudo',special:true},
+      {code:'CAN2',name:'D. St. Clair'},
+      {code:'CAN3',name:'A. Davies'},
+      {code:'CAN4',name:'A. Johnston'},
+      {code:'CAN5',name:'S. Adekugbe'},
+      {code:'CAN6',name:'R. Laryea'},
+      {code:'CAN7',name:'D. Cornelius'},
+      {code:'CAN8',name:'M. Bombito'},
+      {code:'CAN9',name:'K. Miller'},
+      {code:'CAN10',name:'S. Eustáquio'},
+      {code:'CAN11',name:'I. Koné'},
+      {code:'CAN12',name:'J. Osorio'},
+      {code:'CAN13',name:'J. Shaffelburg'},
+      {code:'CAN14',name:'M. Choinière'},
+      {code:'CAN15',name:'N. Sigur'},
+      {code:'CAN16',name:'T. Buchanan'},
+      {code:'CAN17',name:'L. Millar'},
+      {code:'CAN18',name:'C. Larin'},
+      {code:'CAN19',name:'J. David'},
+      {code:'CAN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO B',
+    team: 'Bósnia',
+    flag: '🇧🇦',
+    stickers: [
+      {code:'BIH1',name:'Escudo',special:true},
+      {code:'BIH2',name:'N. Vasilj'},
+      {code:'BIH3',name:'A. Dedić'},
+      {code:'BIH4',name:'S. Kolašinac'},
+      {code:'BIH5',name:'T. Muharemović'},
+      {code:'BIH6',name:'N. Mujakić'},
+      {code:'BIH7',name:'N. Katić'},
+      {code:'BIH8',name:'A. Hadžiahmetović'},
+      {code:'BIH9',name:'B. Tahirović'},
+      {code:'BIH10',name:'A. Gigović'},
+      {code:'BIH11',name:'I. Šunjić'},
+      {code:'BIH12',name:'I. Bašić'},
+      {code:'BIH13',name:'D. Burnić'},
+      {code:'BIH14',name:'E. Bajraktarević'},
+      {code:'BIH15',name:'A. Memić'},
+      {code:'BIH16',name:'E. Demirović'},
+      {code:'BIH17',name:'E. Džeko'},
+      {code:'BIH18',name:'S. Baždar'},
+      {code:'BIH19',name:'H. Tabaković'},
+      {code:'BIH20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO B',
+    team: 'Catar',
+    flag: '🇶🇦',
+    stickers: [
+      {code:'QAT1',name:'Escudo',special:true},
+      {code:'QAT2',name:'M. Barsham'},
+      {code:'QAT3',name:'S. Albrake'},
+      {code:'QAT4',name:'L. Mendes'},
+      {code:'QAT5',name:'H. Ahmed'},
+      {code:'QAT6',name:'B. Khoukhi'},
+      {code:'QAT7',name:'P. Miguel'},
+      {code:'QAT8',name:'T. Salman'},
+      {code:'QAT9',name:'M. Al-Mannai'},
+      {code:'QAT10',name:'K. Boudiaf'},
+      {code:'QAT11',name:'A. Madibo'},
+      {code:'QAT12',name:'A. Fatehi'},
+      {code:'QAT13',name:'M. Waad'},
+      {code:'QAT14',name:'A. Hatem'},
+      {code:'QAT15',name:'H. Al-Haydos'},
+      {code:'QAT16',name:'E. Junior'},
+      {code:'QAT17',name:'A. Afif'},
+      {code:'QAT18',name:'A. Al Ganehi'},
+      {code:'QAT19',name:'A. Ali'},
+      {code:'QAT20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO B',
+    team: 'Suíça',
+    flag: '🇨🇭',
+    stickers: [
+      {code:'SUI1',name:'Escudo',special:true},
+      {code:'SUI2',name:'G. Kobel'},
+      {code:'SUI3',name:'Y. Mvogo'},
+      {code:'SUI4',name:'M. Akanji'},
+      {code:'SUI5',name:'R. Rodriguez'},
+      {code:'SUI6',name:'N. Elvedi'},
+      {code:'SUI7',name:'A. Amenda'},
+      {code:'SUI8',name:'S. Widmer'},
+      {code:'SUI9',name:'G. Xhaka'},
+      {code:'SUI10',name:'D. Zakaria'},
+      {code:'SUI11',name:'R. Freuler'},
+      {code:'SUI12',name:'F. Rieder'},
+      {code:'SUI13',name:'A. Jashari'},
+      {code:'SUI14',name:'J. Manzambi'},
+      {code:'SUI15',name:'M. Aebischer'},
+      {code:'SUI16',name:'B. Embolo'},
+      {code:'SUI17',name:'R. Vargas'},
+      {code:'SUI18',name:'D. Ndoye'},
+      {code:'SUI19',name:'Z. Amdouni'},
+      {code:'SUI20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO C ----
+  {
+    group: 'GRUPO C',
+    team: 'Brasil',
+    flag: '🇧🇷',
+    stickers: [
+      {code:'BRA1',name:'Escudo',special:true},
+      {code:'BRA2',name:'Alisson'},
+      {code:'BRA3',name:'Bento'},
+      {code:'BRA4',name:'Marquinhos'},
+      {code:'BRA5',name:'É. Militão'},
+      {code:'BRA6',name:'G. Magalhães'},
+      {code:'BRA7',name:'Danilo'},
+      {code:'BRA8',name:'Wesley'},
+      {code:'BRA9',name:'L. Paquetá'},
+      {code:'BRA10',name:'Casemiro'},
+      {code:'BRA11',name:'B. Guimarães'},
+      {code:'BRA12',name:'L. Henrique'},
+      {code:'BRA13',name:'Vinícius Jr'},
+      {code:'BRA14',name:'Rodrygo'},
+      {code:'BRA15',name:'João Pedro'},
+      {code:'BRA16',name:'M. Cunha'},
+      {code:'BRA17',name:'G. Martinelli'},
+      {code:'BRA18',name:'Raphinha'},
+      {code:'BRA19',name:'Estêvão'},
+      {code:'BRA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO C',
+    team: 'Marrocos',
+    flag: '🇲🇦',
+    stickers: [
+      {code:'MAR1',name:'Escudo',special:true},
+      {code:'MAR2',name:'Y. Bounou'},
+      {code:'MAR3',name:'M. El Kajoui'},
+      {code:'MAR4',name:'A. Hakimi'},
+      {code:'MAR5',name:'N. Mazraoui'},
+      {code:'MAR6',name:'N. Aguerd'},
+      {code:'MAR7',name:'R. Saïss'},
+      {code:'MAR8',name:'J. El Yamiq'},
+      {code:'MAR9',name:'A. Masina'},
+      {code:'MAR10',name:'S. Amrabat'},
+      {code:'MAR11',name:'A. Ounahi'},
+      {code:'MAR12',name:'E. Ben Seghir'},
+      {code:'MAR13',name:'B. El Khannouss'},
+      {code:'MAR14',name:'I. Saibari'},
+      {code:'MAR15',name:'Y. En-Nesyri'},
+      {code:'MAR16',name:'A. Ezzalzouli'},
+      {code:'MAR17',name:'S. Rahimi'},
+      {code:'MAR18',name:'B. Díaz'},
+      {code:'MAR19',name:'A. El Kaabi'},
+      {code:'MAR20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO C',
+    team: 'Haiti',
+    flag: '🇭🇹',
+    stickers: [
+      {code:'HAI1',name:'Escudo',special:true},
+      {code:'HAI2',name:'J. Placide'},
+      {code:'HAI3',name:'C. Arcus'},
+      {code:'HAI4',name:'M. Expérience'},
+      {code:'HAI5',name:'J. Duverne'},
+      {code:'HAI6',name:'R. Adé'},
+      {code:'HAI7',name:'D. Lacroix'},
+      {code:'HAI8',name:'G. Metusala'},
+      {code:'HAI9',name:'H. Delcroix'},
+      {code:'HAI10',name:'L. Pierre'},
+      {code:'HAI11',name:'D. Jean Jacques'},
+      {code:'HAI12',name:'J. Bellegarde'},
+      {code:'HAI13',name:'C. Attys'},
+      {code:'HAI14',name:'D. Etienne Jr.'},
+      {code:'HAI15',name:'J. Casimir'},
+      {code:'HAI16',name:'R. Providence'},
+      {code:'HAI17',name:'D. Nazon'},
+      {code:'HAI18',name:'L. Deedson'},
+      {code:'HAI19',name:'F. Pierrot'},
+      {code:'HAI20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO C',
+    team: 'Escócia',
+    flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    stickers: [
+      {code:'SCO1',name:'Escudo',special:true},
+      {code:'SCO2',name:'A. Gunn'},
+      {code:'SCO3',name:'J. Hendry'},
+      {code:'SCO4',name:'K. Tierney'},
+      {code:'SCO5',name:'A. Hickey'},
+      {code:'SCO6',name:'A. Robertson'},
+      {code:'SCO7',name:'S. McKenna'},
+      {code:'SCO8',name:'J. Souttar'},
+      {code:'SCO9',name:'A. Ralston'},
+      {code:'SCO10',name:'G. Hanley'},
+      {code:'SCO11',name:'S. McTominay'},
+      {code:'SCO12',name:'B. Gilmour'},
+      {code:'SCO13',name:'L. Ferguson'},
+      {code:'SCO14',name:'R. Christie'},
+      {code:'SCO15',name:'K. McLean'},
+      {code:'SCO16',name:'J. McGinn'},
+      {code:'SCO17',name:'L. Dykes'},
+      {code:'SCO18',name:'C. Adams'},
+      {code:'SCO19',name:'B. Doak'},
+      {code:'SCO20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO D ----
+  {
+    group: 'GRUPO D',
+    team: 'Estados Unidos',
+    flag: '🇺🇸',
+    stickers: [
+      {code:'USA1',name:'Escudo',special:true},
+      {code:'USA2',name:'M. Freese'},
+      {code:'USA3',name:'C. Richards'},
+      {code:'USA4',name:'T. Ream'},
+      {code:'USA5',name:'M. McKenzie'},
+      {code:'USA6',name:'A. Freeman'},
+      {code:'USA7',name:'A. Robinson'},
+      {code:'USA8',name:'T. Adams'},
+      {code:'USA9',name:'T. Tessmann'},
+      {code:'USA10',name:'W. McKennie'},
+      {code:'USA11',name:'C. Roldan'},
+      {code:'USA12',name:'T. Weah'},
+      {code:'USA13',name:'D. Luna'},
+      {code:'USA14',name:'M. Tillman'},
+      {code:'USA15',name:'C. Pulisic'},
+      {code:'USA16',name:'B. Aaronson'},
+      {code:'USA17',name:'R. Pepi'},
+      {code:'USA18',name:'H. Wright'},
+      {code:'USA19',name:'F. Balogun'},
+      {code:'USA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO D',
+    team: 'Paraguai',
+    flag: '🇵🇾',
+    stickers: [
+      {code:'PAR1',name:'Escudo',special:true},
+      {code:'PAR2',name:'R. Fernández'},
+      {code:'PAR3',name:'O. Gill'},
+      {code:'PAR4',name:'G. Gómez'},
+      {code:'PAR5',name:'F. Balbuena'},
+      {code:'PAR6',name:'J. Cáceres'},
+      {code:'PAR7',name:'O. Alderete'},
+      {code:'PAR8',name:'J. Alonso'},
+      {code:'PAR9',name:'M. Villasanti'},
+      {code:'PAR10',name:'D. Gómez'},
+      {code:'PAR11',name:'D. Bobadilla'},
+      {code:'PAR12',name:'A. Cubas'},
+      {code:'PAR13',name:'M. Galarza'},
+      {code:'PAR14',name:'J. Enciso'},
+      {code:'PAR15',name:'M. Giménez'},
+      {code:'PAR16',name:'R. Sanabria'},
+      {code:'PAR17',name:'A. Romero'},
+      {code:'PAR18',name:'C. González'},
+      {code:'PAR19',name:'A. Valdez'},
+      {code:'PAR20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO D',
+    team: 'Austrália',
+    flag: '🇦🇺',
+    stickers: [
+      {code:'AUS1',name:'Escudo',special:true},
+      {code:'AUS2',name:'M. Ryan'},
+      {code:'AUS3',name:'J. Gauci'},
+      {code:'AUS4',name:'H. Souttar'},
+      {code:'AUS5',name:'A. Circati'},
+      {code:'AUS6',name:'J. Bos'},
+      {code:'AUS7',name:'A. Behich'},
+      {code:'AUS8',name:'C. Burgess'},
+      {code:'AUS9',name:'L. Miller'},
+      {code:'AUS10',name:'M. Degenek'},
+      {code:'AUS11',name:'J. Irvine'},
+      {code:'AUS12',name:'R. McGree'},
+      {code:'AUS13',name:'A. O\'Neill'},
+      {code:'AUS14',name:'C. Goodwin'},
+      {code:'AUS15',name:'K. Yengi'},
+      {code:'AUS16',name:'M. Leckie'},
+      {code:'AUS17',name:'M. Duke'},
+      {code:'AUS18',name:'J. Nisbet'},
+      {code:'AUS19',name:'J. Iredale'},
+      {code:'AUS20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO D',
+    team: 'Marfim',
+    flag: '🇨🇮',
+    stickers: [
+      {code:'CIV1',name:'Escudo',special:true},
+      {code:'CIV2',name:'Y. Fofana'},
+      {code:'CIV3',name:'S. Aurier'},
+      {code:'CIV4',name:'W. Boly'},
+      {code:'CIV5',name:'E. Bailly'},
+      {code:'CIV6',name:'O. Diomandé'},
+      {code:'CIV7',name:'M. Sangaré'},
+      {code:'CIV8',name:'J. Kessié'},
+      {code:'CIV9',name:'I. Diallo'},
+      {code:'CIV10',name:'S. Traoré'},
+      {code:'CIV11',name:'N. Pépé'},
+      {code:'CIV12',name:'S. Fofana'},
+      {code:'CIV13',name:'M. Koné'},
+      {code:'CIV14',name:'I. Koné'},
+      {code:'CIV15',name:'S. Haller'},
+      {code:'CIV16',name:'W. Zaha'},
+      {code:'CIV17',name:'A. Diallo'},
+      {code:'CIV18',name:'G. Kouassi'},
+      {code:'CIV19',name:'E. Dao'},
+      {code:'CIV20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO E ----
+  {
+    group: 'GRUPO E',
+    team: 'Espanha',
+    flag: '🇪🇸',
+    stickers: [
+      {code:'ESP1',name:'Escudo',special:true},
+      {code:'ESP2',name:'D. Raya'},
+      {code:'ESP3',name:'U. Simón'},
+      {code:'ESP4',name:'D. Carvajal'},
+      {code:'ESP5',name:'A. Laporte'},
+      {code:'ESP6',name:'R. Le Normand'},
+      {code:'ESP7',name:'M. Vivian'},
+      {code:'ESP8',name:'G. García'},
+      {code:'ESP9',name:'M. Merino'},
+      {code:'ESP10',name:'R. Rodri'},
+      {code:'ESP11',name:'F. Ruiz'},
+      {code:'ESP12',name:'P. Gavi'},
+      {code:'ESP13',name:'D. Olmo'},
+      {code:'ESP14',name:'N. Williams'},
+      {code:'ESP15',name:'L. Yamal'},
+      {code:'ESP16',name:'A. Morata'},
+      {code:'ESP17',name:'M. Oyarzabal'},
+      {code:'ESP18',name:'F. Torres'},
+      {code:'ESP19',name:'J. Merino'},
+      {code:'ESP20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO E',
+    team: 'Peru',
+    flag: '🇵🇪',
+    stickers: [
+      {code:'PER1',name:'Escudo',special:true},
+      {code:'PER2',name:'P. Gallese'},
+      {code:'PER3',name:'L. Advincula'},
+      {code:'PER4',name:'A. Callens'},
+      {code:'PER5',name:'C. Zambrano'},
+      {code:'PER6',name:'M. Trauco'},
+      {code:'PER7',name:'R. Tapia'},
+      {code:'PER8',name:'C. Quispe'},
+      {code:'PER9',name:'Y. Cueva'},
+      {code:'PER10',name:'E. Peña'},
+      {code:'PER11',name:'C. Flores'},
+      {code:'PER12',name:'A. Polo'},
+      {code:'PER13',name:'A. Valera'},
+      {code:'PER14',name:'G. Lapadula'},
+      {code:'PER15',name:'E. Guerrero'},
+      {code:'PER16',name:'B. Sotelo'},
+      {code:'PER17',name:'J. Grimaldo'},
+      {code:'PER18',name:'J. Reyna'},
+      {code:'PER19',name:'P. Aquino'},
+      {code:'PER20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO E',
+    team: 'Croácia',
+    flag: '🇭🇷',
+    stickers: [
+      {code:'CRO1',name:'Escudo',special:true},
+      {code:'CRO2',name:'D. Livaković'},
+      {code:'CRO3',name:'J. Šutalo'},
+      {code:'CRO4',name:'J. Gvardiol'},
+      {code:'CRO5',name:'D. Vida'},
+      {code:'CRO6',name:'B. Sosa'},
+      {code:'CRO7',name:'I. Perišić'},
+      {code:'CRO8',name:'M. Brozović'},
+      {code:'CRO9',name:'L. Modrić'},
+      {code:'CRO10',name:'M. Kovačić'},
+      {code:'CRO11',name:'N. Vlašić'},
+      {code:'CRO12',name:'M. Pašalić'},
+      {code:'CRO13',name:'A. Kramarić'},
+      {code:'CRO14',name:'B. Petković'},
+      {code:'CRO15',name:'M. Budimir'},
+      {code:'CRO16',name:'L. Ivanušec'},
+      {code:'CRO17',name:'I. Zubac'},
+      {code:'CRO18',name:'M. Ćaktaš'},
+      {code:'CRO19',name:'A. Baturina'},
+      {code:'CRO20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO E',
+    team: 'Nova Zelândia',
+    flag: '🇳🇿',
+    stickers: [
+      {code:'NZL1',name:'Escudo',special:true},
+      {code:'NZL2',name:'O. Sail'},
+      {code:'NZL3',name:'B. Smith'},
+      {code:'NZL4',name:'N. Thurgate'},
+      {code:'NZL5',name:'M. Jones'},
+      {code:'NZL6',name:'T. Payne'},
+      {code:'NZL7',name:'L. Bole'},
+      {code:'NZL8',name:'C. Wood'},
+      {code:'NZL9',name:'M. Cacace'},
+      {code:'NZL10',name:'C. Roughan'},
+      {code:'NZL11',name:'R. De Vries'},
+      {code:'NZL12',name:'M. Woud'},
+      {code:'NZL13',name:'J. Ball'},
+      {code:'NZL14',name:'B. Old'},
+      {code:'NZL15',name:'M. Garbett'},
+      {code:'NZL16',name:'C. Weeber'},
+      {code:'NZL17',name:'H. Ale'},
+      {code:'NZL18',name:'A. Vale'},
+      {code:'NZL19',name:'K. Wells'},
+      {code:'NZL20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO F ----
+  {
+    group: 'GRUPO F',
+    team: 'Portugal',
+    flag: '🇵🇹',
+    stickers: [
+      {code:'POR1',name:'Escudo',special:true},
+      {code:'POR2',name:'R. Patrício'},
+      {code:'POR3',name:'D. Costa'},
+      {code:'POR4',name:'R. Dias'},
+      {code:'POR5',name:'P. Magalhães'},
+      {code:'POR6',name:'N. Semedo'},
+      {code:'POR7',name:'J. Cancelo'},
+      {code:'POR8',name:'D. Dalot'},
+      {code:'POR9',name:'B. Silva'},
+      {code:'POR10',name:'J. Palhinha'},
+      {code:'POR11',name:'V. Fernandes'},
+      {code:'POR12',name:'R. Neves'},
+      {code:'POR13',name:'Otávio'},
+      {code:'POR14',name:'R. Leão'},
+      {code:'POR15',name:'C. Ronaldo'},
+      {code:'POR16',name:'D. Jota'},
+      {code:'POR17',name:'G. Ramos'},
+      {code:'POR18',name:'F. Conceição'},
+      {code:'POR19',name:'P. Neto'},
+      {code:'POR20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO F',
+    team: 'Argentina',
+    flag: '🇦🇷',
+    stickers: [
+      {code:'ARG1',name:'Escudo',special:true},
+      {code:'ARG2',name:'E. Martínez'},
+      {code:'ARG3',name:'N. Molina'},
+      {code:'ARG4',name:'C. Romero'},
+      {code:'ARG5',name:'L. Martínez'},
+      {code:'ARG6',name:'N. Otamendi'},
+      {code:'ARG7',name:'M. Acuña'},
+      {code:'ARG8',name:'R. De Paul'},
+      {code:'ARG9',name:'E. Fernández'},
+      {code:'ARG10',name:'A. Mac Allister'},
+      {code:'ARG11',name:'G. Lo Celso'},
+      {code:'ARG12',name:'L. Messi'},
+      {code:'ARG13',name:'Á. Di María'},
+      {code:'ARG14',name:'P. Dybala'},
+      {code:'ARG15',name:'J. Álvarez'},
+      {code:'ARG16',name:'L. Lautaro'},
+      {code:'ARG17',name:'G. Simeone'},
+      {code:'ARG18',name:'T. Almada'},
+      {code:'ARG19',name:'M. Carboni'},
+      {code:'ARG20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO F',
+    team: 'Senegal',
+    flag: '🇸🇳',
+    stickers: [
+      {code:'SEN1',name:'Escudo',special:true},
+      {code:'SEN2',name:'E. Mendy'},
+      {code:'SEN3',name:'K. Koulibaly'},
+      {code:'SEN4',name:'S. Sabaly'},
+      {code:'SEN5',name:'A. Diallo'},
+      {code:'SEN6',name:'P. Gueye'},
+      {code:'SEN7',name:'I. Gueye'},
+      {code:'SEN8',name:'N. Mendy'},
+      {code:'SEN9',name:'S. Mané'},
+      {code:'SEN10',name:'S. Diatta'},
+      {code:'SEN11',name:'I. Sarr'},
+      {code:'SEN12',name:'B. Diallo'},
+      {code:'SEN13',name:'L. Diedhiou'},
+      {code:'SEN14',name:'B. Dia'},
+      {code:'SEN15',name:'A. Diatta'},
+      {code:'SEN16',name:'N. Ndiaye'},
+      {code:'SEN17',name:'P. Diallo'},
+      {code:'SEN18',name:'M. Dieng'},
+      {code:'SEN19',name:'C. Kouyaté'},
+      {code:'SEN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO F',
+    team: 'Nigéria',
+    flag: '🇳🇬',
+    stickers: [
+      {code:'NGA1',name:'Escudo',special:true},
+      {code:'NGA2',name:'F. Uzoho'},
+      {code:'NGA3',name:'O. Aina'},
+      {code:'NGA4',name:'W. Troost-Ekong'},
+      {code:'NGA5',name:'C. Bassey'},
+      {code:'NGA6',name:'Z. Sanusi'},
+      {code:'NGA7',name:'F. Onyeka'},
+      {code:'NGA8',name:'A. Iwobi'},
+      {code:'NGA9',name:'F. Raphael'},
+      {code:'NGA10',name:'S. Aribo'},
+      {code:'NGA11',name:'A. Lookman'},
+      {code:'NGA12',name:'P. Onuachu'},
+      {code:'NGA13',name:'C. Chukwueze'},
+      {code:'NGA14',name:'K. Iheanacho'},
+      {code:'NGA15',name:'V. Osimhen'},
+      {code:'NGA16',name:'T. Awoniyi'},
+      {code:'NGA17',name:'C. Nwala'},
+      {code:'NGA18',name:'B. Adamu'},
+      {code:'NGA19',name:'F. Eze'},
+      {code:'NGA20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO G ----
+  {
+    group: 'GRUPO G',
+    team: 'Alemanha',
+    flag: '🇩🇪',
+    stickers: [
+      {code:'GER1',name:'Escudo',special:true},
+      {code:'GER2',name:'M. Neuer'},
+      {code:'GER3',name:'A. Rüdiger'},
+      {code:'GER4',name:'J. Schlotterbeck'},
+      {code:'GER5',name:'T. Süle'},
+      {code:'GER6',name:'D. Raum'},
+      {code:'GER7',name:'J. Kimmich'},
+      {code:'GER8',name:'L. Goretzka'},
+      {code:'GER9',name:'T. Müller'},
+      {code:'GER10',name:'I. Gündoğan'},
+      {code:'GER11',name:'J. Wirtz'},
+      {code:'GER12',name:'K. Havertz'},
+      {code:'GER13',name:'S. Gnabry'},
+      {code:'GER14',name:'L. Sané'},
+      {code:'GER15',name:'J. Musiala'},
+      {code:'GER16',name:'N. Füllkrug'},
+      {code:'GER17',name:'T. Werner'},
+      {code:'GER18',name:'P. Hofmann'},
+      {code:'GER19',name:'M. Mittelstädt'},
+      {code:'GER20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO G',
+    team: 'Japão',
+    flag: '🇯🇵',
+    stickers: [
+      {code:'JPN1',name:'Escudo',special:true},
+      {code:'JPN2',name:'S. Gonda'},
+      {code:'JPN3',name:'H. Sakai'},
+      {code:'JPN4',name:'K. Itakura'},
+      {code:'JPN5',name:'T. Tomiyasu'},
+      {code:'JPN6',name:'Y. Nagatomo'},
+      {code:'JPN7',name:'W. Endo'},
+      {code:'JPN8',name:'J. Ito'},
+      {code:'JPN9',name:'H. Ito'},
+      {code:'JPN10',name:'D. Kamada'},
+      {code:'JPN11',name:'A. Mitoma'},
+      {code:'JPN12',name:'T. Ueda'},
+      {code:'JPN13',name:'K. Fujita'},
+      {code:'JPN14',name:'T. Minamino'},
+      {code:'JPN15',name:'K. Doan'},
+      {code:'JPN16',name:'R. Suzuki'},
+      {code:'JPN17',name:'H. Tanaka'},
+      {code:'JPN18',name:'S. Machino'},
+      {code:'JPN19',name:'Y. Yamane'},
+      {code:'JPN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO G',
+    team: 'Tanzânia',
+    flag: '🇹🇿',
+    stickers: [
+      {code:'TAN1',name:'Escudo',special:true},
+      {code:'TAN2',name:'A. Lyanga'},
+      {code:'TAN3',name:'G. Mwaiswelo'},
+      {code:'TAN4',name:'L. Mwakizagi'},
+      {code:'TAN5',name:'M. Mrisho'},
+      {code:'TAN6',name:'H. Hamad'},
+      {code:'TAN7',name:'M. Kimweri'},
+      {code:'TAN8',name:'S. Mbwana'},
+      {code:'TAN9',name:'T. Bigirimana'},
+      {code:'TAN10',name:'I. Makasi'},
+      {code:'TAN11',name:'J. Zan'},
+      {code:'TAN12',name:'H. Neto'},
+      {code:'TAN13',name:'K. Mrisho'},
+      {code:'TAN14',name:'L. Majeed'},
+      {code:'TAN15',name:'S. Kasim'},
+      {code:'TAN16',name:'B. Sumbi'},
+      {code:'TAN17',name:'B. Moshi'},
+      {code:'TAN18',name:'T. Kasim'},
+      {code:'TAN19',name:'Y. Olali'},
+      {code:'TAN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO G',
+    team: 'Bélgica',
+    flag: '🇧🇪',
+    stickers: [
+      {code:'BEL1',name:'Escudo',special:true},
+      {code:'BEL2',name:'K. Casteels'},
+      {code:'BEL3',name:'T. Castagne'},
+      {code:'BEL4',name:'J. Vertonghen'},
+      {code:'BEL5',name:'W. Faes'},
+      {code:'BEL6',name:'A. Theate'},
+      {code:'BEL7',name:'T. Meunier'},
+      {code:'BEL8',name:'A. Witsel'},
+      {code:'BEL9',name:'K. De Bruyne'},
+      {code:'BEL10',name:'Y. Tielemans'},
+      {code:'BEL11',name:'A. Onana'},
+      {code:'BEL12',name:'L. Trossard'},
+      {code:'BEL13',name:'J. Doku'},
+      {code:'BEL14',name:'C. De Ketelaere'},
+      {code:'BEL15',name:'R. Lukaku'},
+      {code:'BEL16',name:'D. Openda'},
+      {code:'BEL17',name:'M. Tielemans'},
+      {code:'BEL18',name:'L. Dendoncker'},
+      {code:'BEL19',name:'A. Bakayoko'},
+      {code:'BEL20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO H ----
+  {
+    group: 'GRUPO H',
+    team: 'Holanda',
+    flag: '🇳🇱',
+    stickers: [
+      {code:'NED1',name:'Escudo',special:true},
+      {code:'NED2',name:'B. Flekken'},
+      {code:'NED3',name:'D. Dumfries'},
+      {code:'NED4',name:'V. van Dijk'},
+      {code:'NED5',name:'S. de Vrij'},
+      {code:'NED6',name:'N. Ake'},
+      {code:'NED7',name:'D. Blind'},
+      {code:'NED8',name:'F. de Jong'},
+      {code:'NED9',name:'T. Reijnders'},
+      {code:'NED10',name:'X. Simons'},
+      {code:'NED11',name:'S. Berghuis'},
+      {code:'NED12',name:'C. Gakpo'},
+      {code:'NED13',name:'D. Frimpong'},
+      {code:'NED14',name:'S. Bergwijn'},
+      {code:'NED15',name:'M. Depay'},
+      {code:'NED16',name:'W. Weghorst'},
+      {code:'NED17',name:'B. Brobbey'},
+      {code:'NED18',name:'J. Timber'},
+      {code:'NED19',name:'R. Veerman'},
+      {code:'NED20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO H',
+    team: 'Arábia Saudita',
+    flag: '🇸🇦',
+    stickers: [
+      {code:'KSA1',name:'Escudo',special:true},
+      {code:'KSA2',name:'M. Al-Owais'},
+      {code:'KSA3',name:'S. Al-Ghannam'},
+      {code:'KSA4',name:'A. Al-Amri'},
+      {code:'KSA5',name:'H. Tambakti'},
+      {code:'KSA6',name:'M. Al-Burayk'},
+      {code:'KSA7',name:'A. Al-Hassan'},
+      {code:'KSA8',name:'M. Kanno'},
+      {code:'KSA9',name:'H. Al-Shahrani'},
+      {code:'KSA10',name:'N. Al-Dawsari'},
+      {code:'KSA11',name:'S. Al-Ghannam'},
+      {code:'KSA12',name:'F. Al-Brikan'},
+      {code:'KSA13',name:'M. Al-Qasem'},
+      {code:'KSA14',name:'H. Al-Ghannam'},
+      {code:'KSA15',name:'S. Al-Shehri'},
+      {code:'KSA16',name:'A. Al-Dawsari'},
+      {code:'KSA17',name:'A. Al-Hamdan'},
+      {code:'KSA18',name:'A. Al-Najei'},
+      {code:'KSA19',name:'Y. Al-Shahrani'},
+      {code:'KSA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO H',
+    team: 'Venezuela',
+    flag: '🇻🇪',
+    stickers: [
+      {code:'VEN1',name:'Escudo',special:true},
+      {code:'VEN2',name:'W. Faríñez'},
+      {code:'VEN3',name:'R. Hernández'},
+      {code:'VEN4',name:'O. González'},
+      {code:'VEN5',name:'G. Machis'},
+      {code:'VEN6',name:'J. Martínez'},
+      {code:'VEN7',name:'T. Rincon'},
+      {code:'VEN8',name:'A. Herrera'},
+      {code:'VEN9',name:'Y. Bello'},
+      {code:'VEN10',name:'S. Córdova'},
+      {code:'VEN11',name:'E. Murillo'},
+      {code:'VEN12',name:'A. Peñaranda'},
+      {code:'VEN13',name:'E. Soteldo'},
+      {code:'VEN14',name:'R. Cova'},
+      {code:'VEN15',name:'S. Ferraresi'},
+      {code:'VEN16',name:'J. La Rosa'},
+      {code:'VEN17',name:'K. Plata'},
+      {code:'VEN18',name:'J. Savarino'},
+      {code:'VEN19',name:'M. Segovia'},
+      {code:'VEN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO H',
+    team: 'Argélia',
+    flag: '🇩🇿',
+    stickers: [
+      {code:'ALG1',name:'Escudo',special:true},
+      {code:'ALG2',name:'R. M\'Bolhi'},
+      {code:'ALG3',name:'A. Mandi'},
+      {code:'ALG4',name:'D. Benlamri'},
+      {code:'ALG5',name:'Y. Atal'},
+      {code:'ALG6',name:'H. Bensebaïni'},
+      {code:'ALG7',name:'I. Bennacer'},
+      {code:'ALG8',name:'N. Benrahma'},
+      {code:'ALG9',name:'R. Mahrez'},
+      {code:'ALG10',name:'S. Feghouli'},
+      {code:'ALG11',name:'A. Slimani'},
+      {code:'ALG12',name:'Y. Belaïli'},
+      {code:'ALG13',name:'B. Bounedjah'},
+      {code:'ALG14',name:'I. Slimani'},
+      {code:'ALG15',name:'F. Chaïbi'},
+      {code:'ALG16',name:'I. Louza'},
+      {code:'ALG17',name:'Z. Eddine'},
+      {code:'ALG18',name:'M. Fares'},
+      {code:'ALG19',name:'A. Benali'},
+      {code:'ALG20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO I ----
+  {
+    group: 'GRUPO I',
+    team: 'França',
+    flag: '🇫🇷',
+    stickers: [
+      {code:'FRA1',name:'Escudo',special:true},
+      {code:'FRA2',name:'M. Maignan'},
+      {code:'FRA3',name:'B. Pavard'},
+      {code:'FRA4',name:'R. Upamecano'},
+      {code:'FRA5',name:'I. Konaté'},
+      {code:'FRA6',name:'T. Hernández'},
+      {code:'FRA7',name:'J. Clauss'},
+      {code:'FRA8',name:'E. Camavinga'},
+      {code:'FRA9',name:'A. Tchouaméni'},
+      {code:'FRA10',name:'A. Rabiot'},
+      {code:'FRA11',name:'A. Griezmann'},
+      {code:'FRA12',name:'K. Mbappé'},
+      {code:'FRA13',name:'O. Dembélé'},
+      {code:'FRA14',name:'M. Thuram'},
+      {code:'FRA15',name:'W. Saliba'},
+      {code:'FRA16',name:'K. Coman'},
+      {code:'FRA17',name:'R. Giroud'},
+      {code:'FRA18',name:'B. Diallo'},
+      {code:'FRA19',name:'Y. Zaire-Emery'},
+      {code:'FRA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO I',
+    team: 'Egito',
+    flag: '🇪🇬',
+    stickers: [
+      {code:'EGY1',name:'Escudo',special:true},
+      {code:'EGY2',name:'M. El Shenawy'},
+      {code:'EGY3',name:'A. El Fotouh'},
+      {code:'EGY4',name:'A. Hegazy'},
+      {code:'EGY5',name:'M. Hany'},
+      {code:'EGY6',name:'A. Ashraf'},
+      {code:'EGY7',name:'T. Ashraf'},
+      {code:'EGY8',name:'A. Hamdi'},
+      {code:'EGY9',name:'M. Elneny'},
+      {code:'EGY10',name:'O. Gaber'},
+      {code:'EGY11',name:'M. Salah'},
+      {code:'EGY12',name:'R. Ghazal'},
+      {code:'EGY13',name:'M. El-Solia'},
+      {code:'EGY14',name:'T. Hazem'},
+      {code:'EGY15',name:'Z. El Gaafary'},
+      {code:'EGY16',name:'K. Ayman'},
+      {code:'EGY17',name:'A. Nasser'},
+      {code:'EGY18',name:'A. Mostafa'},
+      {code:'EGY19',name:'M. Ayman'},
+      {code:'EGY20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO I',
+    team: 'Colômbia',
+    flag: '🇨🇴',
+    stickers: [
+      {code:'COL1',name:'Escudo',special:true},
+      {code:'COL2',name:'D. Ospina'},
+      {code:'COL3',name:'S. Arias'},
+      {code:'COL4',name:'D. Sánchez'},
+      {code:'COL5',name:'C. Cuesta'},
+      {code:'COL6',name:'J. Mojica'},
+      {code:'COL7',name:'W. Tesillo'},
+      {code:'COL8',name:'W. Barrios'},
+      {code:'COL9',name:'M. Uribe'},
+      {code:'COL10',name:'J. Lerma'},
+      {code:'COL11',name:'J. Quintero'},
+      {code:'COL12',name:'J. Cuadrado'},
+      {code:'COL13',name:'L. Díaz'},
+      {code:'COL14',name:'J. Rodríguez'},
+      {code:'COL15',name:'R. Falcao'},
+      {code:'COL16',name:'D. Muñoz'},
+      {code:'COL17',name:'R. Arias'},
+      {code:'COL18',name:'C. Borja'},
+      {code:'COL19',name:'D. Vásquez'},
+      {code:'COL20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO I',
+    team: 'Bolívia',
+    flag: '🇧🇴',
+    stickers: [
+      {code:'BOL1',name:'Escudo',special:true},
+      {code:'BOL2',name:'C. Lampe'},
+      {code:'BOL3',name:'L. Jusino'},
+      {code:'BOL4',name:'L. Haquín'},
+      {code:'BOL5',name:'G. Sagredo'},
+      {code:'BOL6',name:'F. Suárez'},
+      {code:'BOL7',name:'R. Fernández'},
+      {code:'BOL8',name:'R. Arce'},
+      {code:'BOL9',name:'E. Moreno'},
+      {code:'BOL10',name:'J. Ramallo'},
+      {code:'BOL11',name:'M. Martins'},
+      {code:'BOL12',name:'H. Gutierrez'},
+      {code:'BOL13',name:'D. Wayar'},
+      {code:'BOL14',name:'A. Cuéllar'},
+      {code:'BOL15',name:'M. Algarañaz'},
+      {code:'BOL16',name:'J. Saucedo'},
+      {code:'BOL17',name:'B. Roca'},
+      {code:'BOL18',name:'G. Vaca'},
+      {code:'BOL19',name:'C. Saucedo'},
+      {code:'BOL20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO J ----
+  {
+    group: 'GRUPO J',
+    team: 'Inglaterra',
+    flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+    stickers: [
+      {code:'ENG1',name:'Escudo',special:true},
+      {code:'ENG2',name:'J. Pickford'},
+      {code:'ENG3',name:'K. Walker'},
+      {code:'ENG4',name:'H. Maguire'},
+      {code:'ENG5',name:'J. Stones'},
+      {code:'ENG6',name:'M. Guehi'},
+      {code:'ENG7',name:'L. Shaw'},
+      {code:'ENG8',name:'D. Rice'},
+      {code:'ENG9',name:'J. Bellingham'},
+      {code:'ENG10',name:'T. Alexander-Arnold'},
+      {code:'ENG11',name:'P. Foden'},
+      {code:'ENG12',name:'B. Saka'},
+      {code:'ENG13',name:'R. Sterling'},
+      {code:'ENG14',name:'H. Kane'},
+      {code:'ENG15',name:'M. Rashford'},
+      {code:'ENG16',name:'J. Grealish'},
+      {code:'ENG17',name:'O. Watkins'},
+      {code:'ENG18',name:'A. Gordon'},
+      {code:'ENG19',name:'N. Palmer'},
+      {code:'ENG20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO J',
+    team: 'Sérvia',
+    flag: '🇷🇸',
+    stickers: [
+      {code:'SRB1',name:'Escudo',special:true},
+      {code:'SRB2',name:'V. Milinkovic'},
+      {code:'SRB3',name:'S. Pavlović'},
+      {code:'SRB4',name:'N. Milenkovic'},
+      {code:'SRB5',name:'S. Babić'},
+      {code:'SRB6',name:'A. Spajic'},
+      {code:'SRB7',name:'F. Mladenović'},
+      {code:'SRB8',name:'F. Kostić'},
+      {code:'SRB9',name:'S. Milinkovic-Savic'},
+      {code:'SRB10',name:'N. Gudelj'},
+      {code:'SRB11',name:'D. Tadic'},
+      {code:'SRB12',name:'S. Lazović'},
+      {code:'SRB13',name:'M. Lekić'},
+      {code:'SRB14',name:'D. Vlahovic'},
+      {code:'SRB15',name:'A. Mitrović'},
+      {code:'SRB16',name:'L. Jović'},
+      {code:'SRB17',name:'I. Ilić'},
+      {code:'SRB18',name:'A. Radonjić'},
+      {code:'SRB19',name:'A. Zunić'},
+      {code:'SRB20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO J',
+    team: 'Tunísia',
+    flag: '🇹🇳',
+    stickers: [
+      {code:'TUN1',name:'Escudo',special:true},
+      {code:'TUN2',name:'A. Dahmen'},
+      {code:'TUN3',name:'M. Talbi'},
+      {code:'TUN4',name:'W. Ifa'},
+      {code:'TUN5',name:'D. Bronn'},
+      {code:'TUN6',name:'A. Maâloul'},
+      {code:'TUN7',name:'M. Ben Romdhane'},
+      {code:'TUN8',name:'E. Skhiri'},
+      {code:'TUN9',name:'F. Ben Slimane'},
+      {code:'TUN10',name:'N. Sliti'},
+      {code:'TUN11',name:'Y. Msakni'},
+      {code:'TUN12',name:'A. Laidouni'},
+      {code:'TUN13',name:'M. Drager'},
+      {code:'TUN14',name:'S. Jaziri'},
+      {code:'TUN15',name:'W. Khazri'},
+      {code:'TUN16',name:'H. Jouini'},
+      {code:'TUN17',name:'M. Tougai'},
+      {code:'TUN18',name:'A. Jebali'},
+      {code:'TUN19',name:'I. Chetti'},
+      {code:'TUN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO J',
+    team: 'Cuba',
+    flag: '🇨🇺',
+    stickers: [
+      {code:'CUB1',name:'Escudo',special:true},
+      {code:'CUB2',name:'S. Santos'},
+      {code:'CUB3',name:'A. García'},
+      {code:'CUB4',name:'Y. Fuentes'},
+      {code:'CUB5',name:'E. Gómez'},
+      {code:'CUB6',name:'D. López'},
+      {code:'CUB7',name:'R. Fuster'},
+      {code:'CUB8',name:'A. Rodríguez'},
+      {code:'CUB9',name:'M. Pérez'},
+      {code:'CUB10',name:'A. Martínez'},
+      {code:'CUB11',name:'M. Torres'},
+      {code:'CUB12',name:'D. Morales'},
+      {code:'CUB13',name:'R. Díaz'},
+      {code:'CUB14',name:'A. González'},
+      {code:'CUB15',name:'A. Hernández'},
+      {code:'CUB16',name:'M. Serrano'},
+      {code:'CUB17',name:'R. Castro'},
+      {code:'CUB18',name:'B. Alvarez'},
+      {code:'CUB19',name:'C. Lima'},
+      {code:'CUB20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO K ----
+  {
+    group: 'GRUPO K',
+    team: 'Itália',
+    flag: '🇮🇹',
+    stickers: [
+      {code:'ITA1',name:'Escudo',special:true},
+      {code:'ITA2',name:'G. Donnarumma'},
+      {code:'ITA3',name:'G. Di Lorenzo'},
+      {code:'ITA4',name:'L. Bonucci'},
+      {code:'ITA5',name:'A. Bastoni'},
+      {code:'ITA6',name:'E. Dimarco'},
+      {code:'ITA7',name:'M. Calabria'},
+      {code:'ITA8',name:'N. Barella'},
+      {code:'ITA9',name:'J. Verratti'},
+      {code:'ITA10',name:'M. Cristante'},
+      {code:'ITA11',name:'L. Pellegrini'},
+      {code:'ITA12',name:'G. Raspadori'},
+      {code:'ITA13',name:'F. Chiesa'},
+      {code:'ITA14',name:'C. Immobile'},
+      {code:'ITA15',name:'G. Scamacca'},
+      {code:'ITA16',name:'S. Tonali'},
+      {code:'ITA17',name:'D. Frattesi'},
+      {code:'ITA18',name:'L. Cambiaghi'},
+      {code:'ITA19',name:'M. Retegui'},
+      {code:'ITA20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO K',
+    team: 'Equador',
+    flag: '🇪🇨',
+    stickers: [
+      {code:'ECU1',name:'Escudo',special:true},
+      {code:'ECU2',name:'H. Galíndez'},
+      {code:'ECU3',name:'A. Preciado'},
+      {code:'ECU4',name:'F. Hincapié'},
+      {code:'ECU5',name:'R. Arboleda'},
+      {code:'ECU6',name:'P. Ibarra'},
+      {code:'ECU7',name:'A. Caicedo'},
+      {code:'ECU8',name:'C. Gruezo'},
+      {code:'ECU9',name:'R. Preciado'},
+      {code:'ECU10',name:'Á. Mena'},
+      {code:'ECU11',name:'J. Cifuentes'},
+      {code:'ECU12',name:'G. Estupiñán'},
+      {code:'ECU13',name:'A. Valencia'},
+      {code:'ECU14',name:'E. Preciado'},
+      {code:'ECU15',name:'M. Caicedo'},
+      {code:'ECU16',name:'J. Plata'},
+      {code:'ECU17',name:'K. Rodríguez'},
+      {code:'ECU18',name:'Á. Torres'},
+      {code:'ECU19',name:'J. Sarmiento'},
+      {code:'ECU20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO K',
+    team: 'Uruguai',
+    flag: '🇺🇾',
+    stickers: [
+      {code:'URU1',name:'Escudo',special:true},
+      {code:'URU2',name:'S. Rochet'},
+      {code:'URU3',name:'J. Cáceres'},
+      {code:'URU4',name:'J. Giménez'},
+      {code:'URU5',name:'S. Coates'},
+      {code:'URU6',name:'M. Olivera'},
+      {code:'URU7',name:'N. Nández'},
+      {code:'URU8',name:'F. Valverde'},
+      {code:'URU9',name:'M. Ugarte'},
+      {code:'URU10',name:'R. Bentancur'},
+      {code:'URU11',name:'G. De Arrascaeta'},
+      {code:'URU12',name:'F. Torres'},
+      {code:'URU13',name:'D. Núñez'},
+      {code:'URU14',name:'E. Cavani'},
+      {code:'URU15',name:'L. Suárez'},
+      {code:'URU16',name:'M. Gómez'},
+      {code:'URU17',name:'B. Fagúndez'},
+      {code:'URU18',name:'A. Rodríguez'},
+      {code:'URU19',name:'M. Viña'},
+      {code:'URU20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO K',
+    team: 'Panamá',
+    flag: '🇵🇦',
+    stickers: [
+      {code:'PAN1',name:'Escudo',special:true},
+      {code:'PAN2',name:'L. Mejía'},
+      {code:'PAN3',name:'M. Murillo'},
+      {code:'PAN4',name:'R. Miller'},
+      {code:'PAN5',name:'I. Davis'},
+      {code:'PAN6',name:'Éric Davis'},
+      {code:'PAN7',name:'A. Murillo'},
+      {code:'PAN8',name:'A. Godoy'},
+      {code:'PAN9',name:'A. Guardia'},
+      {code:'PAN10',name:'R. Torres'},
+      {code:'PAN11',name:'G. Gómez'},
+      {code:'PAN12',name:'C. Harvey'},
+      {code:'PAN13',name:'M. Fajardo'},
+      {code:'PAN14',name:'R. Lasso'},
+      {code:'PAN15',name:'R. Perea'},
+      {code:'PAN16',name:'G. Tejada'},
+      {code:'PAN17',name:'D. Vergara'},
+      {code:'PAN18',name:'C. Yaw'},
+      {code:'PAN19',name:'B. Smith'},
+      {code:'PAN20',name:'Foto equipe',special:true},
+    ]
+  },
+  // ---- GRUPO L ----
+  {
+    group: 'GRUPO L',
+    team: 'Polônia',
+    flag: '🇵🇱',
+    stickers: [
+      {code:'POL1',name:'Escudo',special:true},
+      {code:'POL2',name:'W. Szczesny'},
+      {code:'POL3',name:'B. Bereszyński'},
+      {code:'POL4',name:'J. Bednarek'},
+      {code:'POL5',name:'M. Kiwior'},
+      {code:'POL6',name:'B. Rybus'},
+      {code:'POL7',name:'K. Piątek'},
+      {code:'POL8',name:'P. Zieliński'},
+      {code:'POL9',name:'G. Krychowiak'},
+      {code:'POL10',name:'J. Moder'},
+      {code:'POL11',name:'S. Szymański'},
+      {code:'POL12',name:'K. Jóźwiak'},
+      {code:'POL13',name:'M. Skóraś'},
+      {code:'POL14',name:'R. Lewandowski'},
+      {code:'POL15',name:'A. Milik'},
+      {code:'POL16',name:'M. Cash'},
+      {code:'POL17',name:'D. Bąk'},
+      {code:'POL18',name:'N. Zalewski'},
+      {code:'POL19',name:'M. Urbański'},
+      {code:'POL20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO L',
+    team: 'Chile',
+    flag: '🇨🇱',
+    stickers: [
+      {code:'CHI1',name:'Escudo',special:true},
+      {code:'CHI2',name:'C. Bravo'},
+      {code:'CHI3',name:'M. González'},
+      {code:'CHI4',name:'G. Medel'},
+      {code:'CHI5',name:'G. Maripan'},
+      {code:'CHI6',name:'E. Isla'},
+      {code:'CHI7',name:'J. Fuenzalida'},
+      {code:'CHI8',name:'A. Vidal'},
+      {code:'CHI9',name:'C. Aranguiz'},
+      {code:'CHI10',name:'E. Pulgar'},
+      {code:'CHI11',name:'A. Sánchez'},
+      {code:'CHI12',name:'C. Palacios'},
+      {code:'CHI13',name:'N. Castillo'},
+      {code:'CHI14',name:'B. Henríquez'},
+      {code:'CHI15',name:'L. Espinosa'},
+      {code:'CHI16',name:'V. Davila'},
+      {code:'CHI17',name:'D. Aravena'},
+      {code:'CHI18',name:'B. Campos'},
+      {code:'CHI19',name:'R. Osorio'},
+      {code:'CHI20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO L',
+    team: 'Indonésia',
+    flag: '🇮🇩',
+    stickers: [
+      {code:'IDN1',name:'Escudo',special:true},
+      {code:'IDN2',name:'M. Ernando'},
+      {code:'IDN3',name:'R. Sananta'},
+      {code:'IDN4',name:'J. Elkan'},
+      {code:'IDN5',name:'M. Ferrari'},
+      {code:'IDN6',name:'T. Arhan'},
+      {code:'IDN7',name:'A. Pratama'},
+      {code:'IDN8',name:'T. Struijk'},
+      {code:'IDN9',name:'J. Kluivert'},
+      {code:'IDN10',name:'M. Rashid'},
+      {code:'IDN11',name:'I. Fecunda'},
+      {code:'IDN12',name:'R. Dewa'},
+      {code:'IDN13',name:'K. Jeong-hyeon'},
+      {code:'IDN14',name:'I. Carlos'},
+      {code:'IDN15',name:'H. Ramadhan'},
+      {code:'IDN16',name:'M. Asnawi'},
+      {code:'IDN17',name:'R. Ohorella'},
+      {code:'IDN18',name:'N. Febian'},
+      {code:'IDN19',name:'D. Thijs'},
+      {code:'IDN20',name:'Foto equipe',special:true},
+    ]
+  },
+  {
+    group: 'GRUPO L',
+    team: 'Iraque',
+    flag: '🇮🇶',
+    stickers: [
+      {code:'IRQ1',name:'Escudo',special:true},
+      {code:'IRQ2',name:'J. Nouri'},
+      {code:'IRQ3',name:'A. Ameen'},
+      {code:'IRQ4',name:'A. Abbas'},
+      {code:'IRQ5',name:'M. Al-Hamid'},
+      {code:'IRQ6',name:'A. Hamid'},
+      {code:'IRQ7',name:'S. Mohammed'},
+      {code:'IRQ8',name:'B. Ali'},
+      {code:'IRQ9',name:'H. Karrar'},
+      {code:'IRQ10',name:'M. Karrar'},
+      {code:'IRQ11',name:'A. Karrar'},
+      {code:'IRQ12',name:'I. Karrar'},
+      {code:'IRQ13',name:'H. Youssef'},
+      {code:'IRQ14',name:'A. Saeed'},
+      {code:'IRQ15',name:'A. Abdulrahman'},
+      {code:'IRQ16',name:'J. Hazaa'},
+      {code:'IRQ17',name:'L. Tariq'},
+      {code:'IRQ18',name:'M. Salim'},
+      {code:'IRQ19',name:'H. Hasan'},
+      {code:'IRQ20',name:'Foto equipe',special:true},
+    ]
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  pasted: {},   // { "BRA2": true, "BRA2_rep": 2 }
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('copa2026_v1');
+    if (saved) state = JSON.parse(saved);
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('copa2026_v1', JSON.stringify(state));
+  } catch(e) {}
+}
+
+// ============================================================
+// STICKER CLICK LOGIC
+// ============================================================
+function handleStickerClick(code) {
+  if (!state.pasted[code]) {
+    state.pasted[code] = true;
+  } else if (state.pasted[code] === true) {
+    delete state.pasted[code];
+    showToast(`${code} descolada.`);
+  }
+  // se for repetida, não faz nada ao clicar na aba figurinhas
+  saveState();
+  renderStickers();
+  updateStats();
+  renderRepeated();
+}
+
+function isStickerPasted(code) {
+  return state.pasted[code] === true || (typeof state.pasted[code] === 'number' && state.pasted[code] >= 1);
+}
+
+function getStickerRep(code) {
+  if (typeof state.pasted[code] === 'number') return state.pasted[code];
+  return 0;
+}
+
+// ============================================================
+// RENDER STICKERS
+// ============================================================
+let currentFilter = 'all';
+let currentSearch = '';
+
+function renderStickers() {
+  const container = document.getElementById('sticker-groups');
+  const groups = {};
+  ALBUM.forEach(team => {
+    if (!groups[team.group]) groups[team.group] = [];
+    groups[team.group].push(team);
+  });
+
+  let html = '';
+  for (const [groupName, teams] of Object.entries(groups)) {
+    let teamsHtml = '';
+    let anyVisible = false;
+
+    teams.forEach(team => {
+      const searchMatch = !currentSearch ||
+        team.team.toLowerCase().includes(currentSearch) ||
+        team.stickers.some(s => s.code.toLowerCase().includes(currentSearch) || s.name.toLowerCase().includes(currentSearch));
+
+      if (!searchMatch) return;
+
+      const totalS = team.stickers.length;
+      const pastedS = team.stickers.filter(s => isStickerPasted(s.code)).length;
+      const pct = totalS ? Math.round(pastedS / totalS * 100) : 0;
+      const isComplete = pastedS === totalS;
+
+      // Filter
+      if (currentFilter === 'incomplete' && isComplete) return;
+      if (currentFilter === 'missing' || currentFilter === 'pasted') {
+        const hasAny = team.stickers.some(s =>
+          currentFilter === 'pasted' ? isStickerPasted(s.code) : !isStickerPasted(s.code)
+        );
+        if (!hasAny) return;
+      }
+
+      anyVisible = true;
+
+      let stickersHtml = '';
+      team.stickers.forEach(s => {
+        const pasted = isStickerPasted(s.code);
+        const rep = getStickerRep(s.code);
+        if (currentFilter === 'missing' && pasted) return;
+        if (currentFilter === 'pasted' && !pasted) return;
+
+        stickersHtml += `<div class="sticker ${pasted ? 'pasted' : ''} ${s.special ? 'special' : ''}"
+          onclick="handleStickerClick('${s.code}')"
+          title="${s.code} — ${s.name} · ${pasted ? 'Clique para descolar' : 'Clique para colar'}">
+          <span class="sticker-code">${s.code}</span>
+          <span class="sticker-name">${s.name}</span>
+          ${rep > 0 ? `<span style="position:absolute;top:1px;right:2px;font-size:0.5rem;background:#ef4444;color:#fff;border-radius:50%;width:12px;height:12px;display:flex;align-items:center;justify-content:center;">${rep}</span>` : ''}
+        </div>`;
+      });
+
+      if (!stickersHtml) return;
+
+      teamsHtml += `<div class="team-card ${isComplete ? 'completed' : ''}" id="card-${team.team.replace(/\s/g,'_')}">
+        <div class="team-card-header">
+          <div class="team-name-row">
+            <span class="team-flag">${team.flag}</span>
+            <span class="team-name">${team.team}</span>
+            <span class="complete-badge">✓ COMPLETA</span>
+          </div>
+          <div class="team-progress">
+            <span>${pastedS}/${totalS}</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        </div>
+        <div class="sticker-grid">${stickersHtml}</div>
+      </div>`;
+    });
+
+    if (anyVisible && teamsHtml) {
+      html += `<div class="group-section">
+        <div class="group-header"><span>${groupName}</span></div>
+        <div class="team-grid">${teamsHtml}</div>
+      </div>`;
+    }
+  }
+
+  container.innerHTML = html || '<div class="loading">Nenhuma figurinha encontrada.</div>';
+
+  // Check for newly completed teams
+  checkConfetti();
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function updateStats() {
+  const allStickers = ALBUM.flatMap(t => t.stickers);
+  const total = allStickers.length;
+  const pasted = allStickers.filter(s => isStickerPasted(s.code)).length;
+  const missing = total - pasted;
+  const completedTeams = ALBUM.filter(t => t.stickers.every(s => isStickerPasted(s.code))).length;
+  const pct = total ? Math.round(pasted / total * 100) : 0;
+
+  document.getElementById('stat-pasted').textContent = pasted;
+  document.getElementById('stat-missing').textContent = missing;
+  document.getElementById('stat-teams').textContent = completedTeams;
+  document.getElementById('stat-pct').textContent = pct + '%';
+  document.getElementById('cnt-pasted').textContent = pasted;
+  document.getElementById('cnt-total').textContent = total;
+}
+
+// ============================================================
+// REPEATED TAB
+// ============================================================
+function initRepTeamSelect() {
+  const sel = document.getElementById('rep-team-select');
+  ALBUM.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.team; opt.textContent = t.flag + ' ' + t.team;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', renderRepeated);
+}
+
+function renderRepeated() {
+  const container = document.getElementById('repeated-list');
+  const search = document.getElementById('rep-search')?.value.toLowerCase() || '';
+  const teamFilter = document.getElementById('rep-team-select')?.value || '';
+
+  const items = [];
+  ALBUM.forEach(team => {
+    team.stickers.forEach(s => {
+      const rep = getStickerRep(s.code);
+      if (rep > 0) items.push({...s, team: team.team, flag: team.flag, rep});
+    });
+  });
+
+  const filtered = items.filter(s => {
+    const matchSearch = !search || s.code.toLowerCase().includes(search) || s.name.toLowerCase().includes(search) || s.team.toLowerCase().includes(search);
+    const matchTeam = !teamFilter || s.team === teamFilter;
+    return matchSearch && matchTeam;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="loading">${items.length === 0 ? 'Nenhuma repetida ainda.<br>Clique em "+ Adicionar repetida" para começar.' : 'Nenhuma repetida encontrada com esse filtro.'}</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(s => `
+    <div class="repeated-item">
+      <div class="repeated-info">
+        <div class="repeated-code">${s.flag} ${s.code}</div>
+        <div class="repeated-name">${s.name} — ${s.team}</div>
+      </div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeRep('${s.code}', -1)">−</button>
+        <span class="qty-num">${s.rep}</span>
+        <button class="qty-btn" onclick="changeRep('${s.code}', +1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeRep(code, delta) {
+  const cur = getStickerRep(code);
+  const next = cur + delta;
+  if (next <= 0) {
+    // remove repetida mas mantém colada se estava colada
+    if (isStickerPasted(code)) state.pasted[code] = true;
+    else delete state.pasted[code];
+  } else {
+    state.pasted[code] = next;
+  }
+  saveState();
+  renderRepeated();
+  renderStickers();
+  updateStats();
+}
+
+// MODAL
+function openAddRepeated() {
+  document.getElementById('modal-rep').style.display = 'flex';
+  document.getElementById('modal-search').value = '';
+  renderModalList();
+}
+function closeAddRepeated() {
+  document.getElementById('modal-rep').style.display = 'none';
+}
+function renderModalList() {
+  const search = document.getElementById('modal-search').value.toLowerCase();
+  // Show all pasted stickers
+  const items = [];
+  ALBUM.forEach(team => {
+    team.stickers.forEach(s => {
+      if (!isStickerPasted(s.code)) return;
+      if (search && !s.code.toLowerCase().includes(search) && !s.name.toLowerCase().includes(search) && !team.team.toLowerCase().includes(search)) return;
+      items.push({...s, team: team.team, flag: team.flag});
+    });
+  });
+  if (!items.length) {
+    document.getElementById('modal-list').innerHTML = '<div class="loading" style="padding:16px;">Nenhuma figurinha colada encontrada.</div>';
+    return;
+  }
+  document.getElementById('modal-list').innerHTML = items.map(s => {
+    const rep = getStickerRep(s.code);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--surface2);border-radius:8px;gap:10px;">
+      <div>
+        <span style="font-weight:700;font-size:0.88rem;">${s.flag} ${s.code}</span>
+        <span style="font-size:0.78rem;color:var(--text2);margin-left:6px;">${s.name} · ${s.team}</span>
+        ${rep > 0 ? `<span style="font-size:0.72rem;color:#ef4444;margin-left:4px;">(×${rep} rep.)</span>` : ''}
+      </div>
+      <button class="qty-btn" onclick="addOneRep('${s.code}')" style="min-width:28px;">+</button>
+    </div>`;
+  }).join('');
+}
+function addOneRep(code) {
+  const cur = getStickerRep(code);
+  state.pasted[code] = cur + 1;
+  saveState();
+  renderModalList();
+  renderRepeated();
+  renderStickers();
+  updateStats();
+  showToast(`${code}: ${state.pasted[code]} repetida(s)`);
+}
+// Close modal on backdrop click
+document.getElementById('modal-rep').addEventListener('click', function(e) {
+  if (e.target === this) closeAddRepeated();
+});
+
+// ============================================================
+// SHARE
+// ============================================================
+function shareWhatsApp(type) {
+  const text = buildShareText(type);
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+function shareEmail(type) {
+  const text = buildShareText(type);
+  const subject = type === 'repetidas' ? 'Minhas figurinhas repetidas - Copa 2026' : 'Figurinhas que preciso - Copa 2026';
+  window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+}
+
+function buildShareText(type) {
+  if (type === 'repetidas') {
+    const items = [];
+    ALBUM.forEach(team => {
+      team.stickers.forEach(s => {
+        const rep = getStickerRep(s.code);
+        if (rep > 0) items.push(`${s.code} (×${rep})`);
+      });
+    });
+    return items.length
+      ? `🔁 *Minhas repetidas - Copa 2026*\n\n${items.join(', ')}\n\nFeito em meualbum2026.vercel.app`
+      : 'Não tenho repetidas ainda!';
+  } else {
+    const missing = [];
+    ALBUM.forEach(team => {
+      team.stickers.forEach(s => {
+        if (!isStickerPasted(s.code)) missing.push(s.code);
+      });
+    });
+    return `⚽ *Figurinhas que preciso - Copa 2026*\n\n${missing.join(', ')}\n\nFeito em meualbum2026.vercel.app`;
+  }
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+let lastCompleted = new Set();
+
+function checkConfetti() {
+  ALBUM.forEach(team => {
+    const complete = team.stickers.every(s => isStickerPasted(s.code));
+    const key = team.team;
+    if (complete && !lastCompleted.has(key)) {
+      lastCompleted.add(key);
+      if (Object.keys(state.pasted).length > team.stickers.length) { // not on load
+        launchConfetti(team.team + ' completa! 🎉');
+      }
+    }
+  });
+}
+
+function launchConfetti(msg) {
+  showToast('🎉 ' + msg);
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length: 150}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    w: Math.random() * 10 + 4,
+    h: Math.random() * 6 + 3,
+    color: ['#f5a623','#3b82f6','#22c55e','#ef4444','#a855f7','#fff'][Math.floor(Math.random()*6)],
+    rot: Math.random() * 360,
+    vx: (Math.random() - 0.5) * 4,
+    vy: Math.random() * 3 + 2,
+    vr: (Math.random() - 0.5) * 6,
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.05;
+    });
+    frame++;
+    if (frame < 200) requestAnimationFrame(draw);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); canvas.style.display='none'; }
+  }
+  draw();
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// FIXED GAMES DATA — Copa do Mundo 2026
+// ============================================================
+const MATCHES = [
+  {date:'2026-06-11',home:'México',away:'África do Sul',hFlag:'🇲🇽',aFlag:'🇿🇦',group:'A',venue:'MetLife, New Jersey'},
+  {date:'2026-06-12',home:'Coreia do Sul',away:'Rep. Tcheca',hFlag:'🇰🇷',aFlag:'🇨🇿',group:'A',venue:'SoFi, Los Angeles'},
+  {date:'2026-06-16',home:'México',away:'Coreia do Sul',hFlag:'🇲🇽',aFlag:'🇰🇷',group:'A',venue:'Dallas'},
+  {date:'2026-06-16',home:'África do Sul',away:'Rep. Tcheca',hFlag:'🇿🇦',aFlag:'🇨🇿',group:'A',venue:'Houston'},
+  {date:'2026-06-20',home:'México',away:'Rep. Tcheca',hFlag:'🇲🇽',aFlag:'🇨🇿',group:'A',venue:'San Francisco'},
+  {date:'2026-06-20',home:'África do Sul',away:'Coreia do Sul',hFlag:'🇿🇦',aFlag:'🇰🇷',group:'A',venue:'Seattle'},
+  {date:'2026-06-12',home:'Canadá',away:'Bósnia',hFlag:'🇨🇦',aFlag:'🇧🇦',group:'B',venue:'Toronto'},
+  {date:'2026-06-12',home:'Catar',away:'Suíça',hFlag:'🇶🇦',aFlag:'🇨🇭',group:'B',venue:'Vancouver'},
+  {date:'2026-06-17',home:'Canadá',away:'Catar',hFlag:'🇨🇦',aFlag:'🇶🇦',group:'B',venue:'MetLife, New Jersey'},
+  {date:'2026-06-17',home:'Bósnia',away:'Suíça',hFlag:'🇧🇦',aFlag:'🇨🇭',group:'B',venue:'Dallas'},
+  {date:'2026-06-21',home:'Canadá',away:'Suíça',hFlag:'🇨🇦',aFlag:'🇨🇭',group:'B',venue:'Kansas City'},
+  {date:'2026-06-21',home:'Bósnia',away:'Catar',hFlag:'🇧🇦',aFlag:'🇶🇦',group:'B',venue:'Atlanta'},
+  {date:'2026-06-13',home:'Brasil',away:'Marrocos',hFlag:'🇧🇷',aFlag:'🇲🇦',group:'C',venue:'MetLife, New Jersey'},
+  {date:'2026-06-13',home:'Haiti',away:'Escócia',hFlag:'🇭🇹',aFlag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',group:'C',venue:'Houston'},
+  {date:'2026-06-18',home:'Brasil',away:'Haiti',hFlag:'🇧🇷',aFlag:'🇭🇹',group:'C',venue:'Los Angeles'},
+  {date:'2026-06-18',home:'Marrocos',away:'Escócia',hFlag:'🇲🇦',aFlag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',group:'C',venue:'Miami'},
+  {date:'2026-06-22',home:'Brasil',away:'Escócia',hFlag:'🇧🇷',aFlag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',group:'C',venue:'Dallas'},
+  {date:'2026-06-22',home:'Marrocos',away:'Haiti',hFlag:'🇲🇦',aFlag:'🇭🇹',group:'C',venue:'Kansas City'},
+  {date:'2026-06-13',home:'Estados Unidos',away:'Paraguai',hFlag:'🇺🇸',aFlag:'🇵🇾',group:'D',venue:'SoFi, Los Angeles'},
+  {date:'2026-06-14',home:'Austrália',away:'Marfim',hFlag:'🇦🇺',aFlag:'🇨🇮',group:'D',venue:'Dallas'},
+  {date:'2026-06-18',home:'Estados Unidos',away:'Austrália',hFlag:'🇺🇸',aFlag:'🇦🇺',group:'D',venue:'MetLife, New Jersey'},
+  {date:'2026-06-18',home:'Paraguai',away:'Marfim',hFlag:'🇵🇾',aFlag:'🇨🇮',group:'D',venue:'Seattle'},
+  {date:'2026-06-22',home:'Estados Unidos',away:'Marfim',hFlag:'🇺🇸',aFlag:'🇨🇮',group:'D',venue:'Atlanta'},
+  {date:'2026-06-22',home:'Paraguai',away:'Austrália',hFlag:'🇵🇾',aFlag:'🇦🇺',group:'D',venue:'San Francisco'},
+  {date:'2026-06-14',home:'Espanha',away:'Peru',hFlag:'🇪🇸',aFlag:'🇵🇪',group:'E',venue:'Miami'},
+  {date:'2026-06-14',home:'Croácia',away:'Nova Zelândia',hFlag:'🇭🇷',aFlag:'🇳🇿',group:'E',venue:'Boston'},
+  {date:'2026-06-19',home:'Espanha',away:'Croácia',hFlag:'🇪🇸',aFlag:'🇭🇷',group:'E',venue:'Dallas'},
+  {date:'2026-06-19',home:'Peru',away:'Nova Zelândia',hFlag:'🇵🇪',aFlag:'🇳🇿',group:'E',venue:'Houston'},
+  {date:'2026-06-23',home:'Espanha',away:'Nova Zelândia',hFlag:'🇪🇸',aFlag:'🇳🇿',group:'E',venue:'Los Angeles'},
+  {date:'2026-06-23',home:'Peru',away:'Croácia',hFlag:'🇵🇪',aFlag:'🇭🇷',group:'E',venue:'Vancouver'},
+  {date:'2026-06-14',home:'Portugal',away:'Argentina',hFlag:'🇵🇹',aFlag:'🇦🇷',group:'F',venue:'MetLife, New Jersey'},
+  {date:'2026-06-15',home:'Senegal',away:'Nigéria',hFlag:'🇸🇳',aFlag:'🇳🇬',group:'F',venue:'Atlanta'},
+  {date:'2026-06-19',home:'Portugal',away:'Senegal',hFlag:'🇵🇹',aFlag:'🇸🇳',group:'F',venue:'Kansas City'},
+  {date:'2026-06-19',home:'Argentina',away:'Nigéria',hFlag:'🇦🇷',aFlag:'🇳🇬',group:'F',venue:'Miami'},
+  {date:'2026-06-23',home:'Portugal',away:'Nigéria',hFlag:'🇵🇹',aFlag:'🇳🇬',group:'F',venue:'Houston'},
+  {date:'2026-06-23',home:'Argentina',away:'Senegal',hFlag:'🇦🇷',aFlag:'🇸🇳',group:'F',venue:'Boston'},
+  {date:'2026-06-15',home:'Alemanha',away:'Japão',hFlag:'🇩🇪',aFlag:'🇯🇵',group:'G',venue:'San Francisco'},
+  {date:'2026-06-15',home:'Tanzânia',away:'Bélgica',hFlag:'🇹🇿',aFlag:'🇧🇪',group:'G',venue:'Seattle'},
+  {date:'2026-06-20',home:'Alemanha',away:'Tanzânia',hFlag:'🇩🇪',aFlag:'🇹🇿',group:'G',venue:'Boston'},
+  {date:'2026-06-20',home:'Japão',away:'Bélgica',hFlag:'🇯🇵',aFlag:'🇧🇪',group:'G',venue:'Vancouver'},
+  {date:'2026-06-24',home:'Alemanha',away:'Bélgica',hFlag:'🇩🇪',aFlag:'🇧🇪',group:'G',venue:'Los Angeles'},
+  {date:'2026-06-24',home:'Tanzânia',away:'Japão',hFlag:'🇹🇿',aFlag:'🇯🇵',group:'G',venue:'Kansas City'},
+  {date:'2026-06-15',home:'Holanda',away:'Arábia Saudita',hFlag:'🇳🇱',aFlag:'🇸🇦',group:'H',venue:'Dallas'},
+  {date:'2026-06-16',home:'Venezuela',away:'Argélia',hFlag:'🇻🇪',aFlag:'🇩🇿',group:'H',venue:'Miami'},
+  {date:'2026-06-20',home:'Holanda',away:'Venezuela',hFlag:'🇳🇱',aFlag:'🇻🇪',group:'H',venue:'Atlanta'},
+  {date:'2026-06-20',home:'Arábia Saudita',away:'Argélia',hFlag:'🇸🇦',aFlag:'🇩🇿',group:'H',venue:'Houston'},
+  {date:'2026-06-24',home:'Holanda',away:'Argélia',hFlag:'🇳🇱',aFlag:'🇩🇿',group:'H',venue:'MetLife, New Jersey'},
+  {date:'2026-06-24',home:'Venezuela',away:'Arábia Saudita',hFlag:'🇻🇪',aFlag:'🇸🇦',group:'H',venue:'San Francisco'},
+  {date:'2026-06-16',home:'França',away:'Egito',hFlag:'🇫🇷',aFlag:'🇪🇬',group:'I',venue:'Seattle'},
+  {date:'2026-06-16',home:'Colômbia',away:'Bolívia',hFlag:'🇨🇴',aFlag:'🇧🇴',group:'I',venue:'Boston'},
+  {date:'2026-06-21',home:'França',away:'Colômbia',hFlag:'🇫🇷',aFlag:'🇨🇴',group:'I',venue:'Dallas'},
+  {date:'2026-06-21',home:'Egito',away:'Bolívia',hFlag:'🇪🇬',aFlag:'🇧🇴',group:'I',venue:'Los Angeles'},
+  {date:'2026-06-25',home:'França',away:'Bolívia',hFlag:'🇫🇷',aFlag:'🇧🇴',group:'I',venue:'Vancouver'},
+  {date:'2026-06-25',home:'Egito',away:'Colômbia',hFlag:'🇪🇬',aFlag:'🇨🇴',group:'I',venue:'Kansas City'},
+  {date:'2026-06-17',home:'Inglaterra',away:'Sérvia',hFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',aFlag:'🇷🇸',group:'J',venue:'MetLife, New Jersey'},
+  {date:'2026-06-17',home:'Tunísia',away:'Cuba',hFlag:'🇹🇳',aFlag:'🇨🇺',group:'J',venue:'Houston'},
+  {date:'2026-06-21',home:'Inglaterra',away:'Tunísia',hFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',aFlag:'🇹🇳',group:'J',venue:'Miami'},
+  {date:'2026-06-21',home:'Sérvia',away:'Cuba',hFlag:'🇷🇸',aFlag:'🇨🇺',group:'J',venue:'Atlanta'},
+  {date:'2026-06-25',home:'Inglaterra',away:'Cuba',hFlag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',aFlag:'🇨🇺',group:'J',venue:'Dallas'},
+  {date:'2026-06-25',home:'Sérvia',away:'Tunísia',hFlag:'🇷🇸',aFlag:'🇹🇳',group:'J',venue:'Boston'},
+  {date:'2026-06-17',home:'Itália',away:'Equador',hFlag:'🇮🇹',aFlag:'🇪🇨',group:'K',venue:'Los Angeles'},
+  {date:'2026-06-18',home:'Uruguai',away:'Panamá',hFlag:'🇺🇾',aFlag:'🇵🇦',group:'K',venue:'San Francisco'},
+  {date:'2026-06-22',home:'Itália',away:'Uruguai',hFlag:'🇮🇹',aFlag:'🇺🇾',group:'K',venue:'Seattle'},
+  {date:'2026-06-22',home:'Equador',away:'Panamá',hFlag:'🇪🇨',aFlag:'🇵🇦',group:'K',venue:'Vancouver'},
+  {date:'2026-06-26',home:'Itália',away:'Panamá',hFlag:'🇮🇹',aFlag:'🇵🇦',group:'K',venue:'Houston'},
+  {date:'2026-06-26',home:'Equador',away:'Uruguai',hFlag:'🇪🇨',aFlag:'🇺🇾',group:'K',venue:'Kansas City'},
+  {date:'2026-06-18',home:'Polônia',away:'Chile',hFlag:'🇵🇱',aFlag:'🇨🇱',group:'L',venue:'Atlanta'},
+  {date:'2026-06-18',home:'Indonésia',away:'Iraque',hFlag:'🇮🇩',aFlag:'🇮🇶',group:'L',venue:'Miami'},
+  {date:'2026-06-22',home:'Polônia',away:'Indonésia',hFlag:'🇵🇱',aFlag:'🇮🇩',group:'L',venue:'Dallas'},
+  {date:'2026-06-22',home:'Chile',away:'Iraque',hFlag:'🇨🇱',aFlag:'🇮🇶',group:'L',venue:'MetLife, New Jersey'},
+  {date:'2026-06-26',home:'Polônia',away:'Iraque',hFlag:'🇵🇱',aFlag:'🇮🇶',group:'L',venue:'Boston'},
+  {date:'2026-06-26',home:'Chile',away:'Indonésia',hFlag:'🇨🇱',aFlag:'🇮🇩',group:'L',venue:'Los Angeles'},
+];
+
+let scores = {};
+function loadScores() { try { scores = JSON.parse(localStorage.getItem('copa2026_scores')||'{}'); } catch(e){} }
+function saveScores() { try { localStorage.setItem('copa2026_scores', JSON.stringify(scores)); } catch(e){} }
+
+// ============================================================
+// RENDER MATCHES
+// ============================================================
+let matchFilter = 'all';
+let matchSearch = '';
+
+function renderMatches() {
+  let filtered = MATCHES.filter(m => {
+    const searchOk = !matchSearch || m.home.toLowerCase().includes(matchSearch) || m.away.toLowerCase().includes(matchSearch);
+    const key = `${m.date}_${m.home}_${m.away}`;
+    const played = scores[key] !== undefined;
+    if (matchFilter === 'upcoming') return searchOk && !played;
+    if (matchFilter === 'played') return searchOk && played;
+    return searchOk;
+  });
+
+  if (!filtered.length) {
+    document.getElementById('matches-container').innerHTML = '<div class="loading">Nenhum jogo encontrado.</div>';
+    return;
+  }
+
+  const byDate = {};
+  filtered.forEach(m => { if (!byDate[m.date]) byDate[m.date] = []; byDate[m.date].push(m); });
+
+  let html = '';
+  for (const [date, matches] of Object.entries(byDate)) {
+    const d = new Date(date + 'T12:00:00');
+    const label = d.toLocaleDateString('pt-BR', {weekday:'short',day:'2-digit',month:'short'}).replace('.','');
+    html += `<div style="font-size:0.78rem;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);">${label}</div>`;
+    matches.forEach(m => {
+      const key = `${m.date}_${m.home}_${m.away}`;
+      const sc = scores[key];
+      const isPlayed = sc !== undefined;
+      html += `<div class="match-card" style="${isPlayed?'opacity:0.8':''}">
+        <div class="match-date">GRUPO ${m.group} · 📍 ${m.venue}</div>
+        <div class="match-teams">
+          <div class="match-team">${m.hFlag} ${m.home}</div>
+          <div class="match-score" onclick="editScore('${key}','${m.home}','${m.away}')" style="cursor:pointer;min-width:64px;text-align:center;" title="Clique para editar placar">
+            ${isPlayed ? `${sc.h} × ${sc.a}` : '<span style="font-size:0.85rem;opacity:0.5">vs</span>'}
+          </div>
+          <div class="match-team away">${m.away} ${m.aFlag}</div>
+        </div>
+      </div>`;
+    });
+  }
+  document.getElementById('matches-container').innerHTML = html;
+}
+
+function editScore(key, home, away) {
+  const cur = scores[key];
+  const h = prompt(`Gols de ${home}:`, cur?.h ?? '');
+  if (h === null) return;
+  const a = prompt(`Gols de ${away}:`, cur?.a ?? '');
+  if (a === null) return;
+  if (h === '' && a === '') { delete scores[key]; }
+  else { scores[key] = {h:parseInt(h)||0, a:parseInt(a)||0}; }
+  saveScores(); renderMatches(); renderStandings();
+}
+
+// ============================================================
+// STANDINGS — calculated from scores
+// ============================================================
+function renderStandings() {
+  const groups = {};
+  MATCHES.forEach(m => {
+    if (!groups[m.group]) groups[m.group] = new Set();
+    groups[m.group].add(m.home); groups[m.group].add(m.away);
+  });
+  const teamFlags = ALBUM.reduce((acc,t) => { acc[t.team]=t.flag; return acc; }, {});
+
+  let html = '<div class="groups-grid">';
+  for (const [g, teamsSet] of Object.entries(groups)) {
+    const teams = {};
+    teamsSet.forEach(t => teams[t] = {name:t,j:0,v:0,e:0,d:0,gp:0,gc:0,pts:0});
+    MATCHES.filter(m => m.group===g).forEach(m => {
+      const sc = scores[`${m.date}_${m.home}_${m.away}`];
+      if (sc===undefined) return;
+      const {h,a} = sc;
+      teams[m.home].j++; teams[m.away].j++;
+      teams[m.home].gp+=h; teams[m.home].gc+=a;
+      teams[m.away].gp+=a; teams[m.away].gc+=h;
+      if (h>a) { teams[m.home].v++; teams[m.home].pts+=3; teams[m.away].d++; }
+      else if (h<a) { teams[m.away].v++; teams[m.away].pts+=3; teams[m.home].d++; }
+      else { teams[m.home].e++; teams[m.home].pts++; teams[m.away].e++; teams[m.away].pts++; }
+    });
+    const sorted = Object.values(teams).sort((a,b) => b.pts-a.pts || (b.gp-b.gc)-(a.gp-a.gc) || b.gp-a.gp);
+    html += `<div class="group-table">
+      <div class="group-table-header">GRUPO ${g}</div>
+      <table class="standings-table">
+        <thead><tr><th>Seleção</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>PTS</th></tr></thead>
+        <tbody>${sorted.map((t,i)=>`<tr>
+          <td>${teamFlags[t.name]||''} ${t.name}</td>
+          <td>${t.j}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td>
+          <td>${t.gp}</td><td>${t.gc}</td><td>${t.gp-t.gc}</td>
+          <td class="pts${i<2?' qual':''}">${t.pts}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  }
+  html += '</div>';
+  document.getElementById('standings-container').innerHTML = html;
+}
+
+// ============================================================
+// CONFIG TAB
+// ============================================================
+function loadEmailConfig() {
+  const cfg = JSON.parse(localStorage.getItem('copa2026_emailcfg')||'{}');
+  document.getElementById('cfg-service').value = cfg.service||'';
+  document.getElementById('cfg-template').value = cfg.template||'';
+  document.getElementById('cfg-pubkey').value = cfg.pubkey||'';
+  document.getElementById('cfg-email').value = cfg.email||'';
+}
+function saveEmailConfig() {
+  const cfg = {
+    service: document.getElementById('cfg-service').value.trim(),
+    template: document.getElementById('cfg-template').value.trim(),
+    pubkey: document.getElementById('cfg-pubkey').value.trim(),
+    email: document.getElementById('cfg-email').value.trim(),
+  };
+  localStorage.setItem('copa2026_emailcfg', JSON.stringify(cfg));
+  showToast('✅ Configurações salvas!');
+}
+function getEmailConfig() { return JSON.parse(localStorage.getItem('copa2026_emailcfg')||'{}'); }
+function testEmail() {
+  const cfg = getEmailConfig();
+  if (!cfg.pubkey||!cfg.service||!cfg.template) { showToast('⚠️ Preencha e salve as configurações primeiro!'); return; }
+  sendNotification();
+}
+function toggleThemeCfg(cb) {
+  isDark = cb.checked;
+  document.body.setAttribute('data-theme', isDark ? '' : 'light');
+  document.getElementById('theme-toggle').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('copa2026_theme', isDark ? 'dark' : 'light');
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify({pasted:state.pasted,scores},null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='copa2026_backup.json'; a.click();
+  showToast('✅ Backup exportado!');
+}
+function importData(input) {
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.pasted) { state.pasted=data.pasted; saveState(); }
+      if (data.scores) { scores=data.scores; saveScores(); }
+      renderStickers(); updateStats(); renderRepeated(); renderMatches(); renderStandings();
+      showToast('✅ Progresso importado!');
+    } catch { showToast('❌ Arquivo inválido!'); }
+  };
+  r.readAsText(input.files[0]); input.value='';
+}
+function resetAlbum() {
+  if (!confirm('Tem certeza? Todo o progresso será apagado!')) return;
+  if (!confirm('Segunda confirmação: isso apaga TUDO. Continuar?')) return;
+  state.pasted={}; scores={}; saveState(); saveScores(); lastCompleted=new Set();
+  renderStickers(); updateStats(); renderRepeated(); renderMatches(); renderStandings();
+  showToast('🗑️ Álbum resetado.');
+}
+
+// ============================================================
+// EMAIL NOTIFICATION (EmailJS)
+// ============================================================
+function sendNotification() {
+  const cfg = getEmailConfig();
+  if (!cfg.pubkey) { showToast('Configure o EmailJS nas configurações!'); return; }
+  const btn = document.getElementById('notify-btn');
+  if (btn) { btn.disabled=true; btn.textContent='Enviando...'; }
+  const load = () => {
+    emailjs.init(cfg.pubkey);
+    emailjs.send(cfg.service, cfg.template, {
+      to_email: cfg.email,
+      message: 'Site Copa 2026 acessado em ' + new Date().toLocaleString('pt-BR'),
+      subject: '🔔 Copa 2026 — site acessado',
+    }).then(() => {
+      showToast('✅ Notificação enviada!');
+      if (btn) btn.textContent='✅ Enviado';
+    }).catch(() => {
+      showToast('Erro ao enviar. Verifique as configurações.');
+      if (btn) { btn.disabled=false; btn.textContent='📧 Notificar'; }
+    });
+  };
+  if (!window.emailjs) {
+    const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js'; s.onload=load; document.head.appendChild(s);
+  } else { load(); }
+}
+
+// ============================================================
+// TABS
+// ============================================================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    const id = 'tab-' + tab.dataset.tab;
+    document.getElementById(id).classList.add('active');
+    if (tab.dataset.tab === 'jogos') renderMatches();
+    if (tab.dataset.tab === 'grupos') renderStandings();
+    if (tab.dataset.tab === 'repetidas') renderRepeated();    if (tab.dataset.tab === 'config') { loadEmailConfig(); document.getElementById('cfg-theme').checked = isDark; }
+  });
+});
+
+// Match filters
+document.querySelectorAll('[data-jfilter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-jfilter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); matchFilter = btn.dataset.jfilter; renderMatches();
+  });
+});
+document.getElementById('match-search').addEventListener('input', e => { matchSearch = e.target.value.toLowerCase(); renderMatches(); });
+
+// FILTERS (stickers)
+document.querySelectorAll('.filter-btn:not([data-jfilter])').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn:not([data-jfilter])').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); currentFilter = btn.dataset.filter; renderStickers();
+  });
+});
+
+// SEARCH
+document.getElementById('search-teams').addEventListener('input', e => { currentSearch = e.target.value.toLowerCase(); renderStickers(); });
+document.getElementById('rep-search').addEventListener('input', renderRepeated);
+
+// THEME
+const themeBtn = document.getElementById('theme-toggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.setAttribute('data-theme', isDark ? '' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('copa2026_theme', isDark ? 'dark' : 'light');
+});
+const savedTheme = localStorage.getItem('copa2026_theme');
+if (savedTheme === 'light') { isDark=false; document.body.setAttribute('data-theme','light'); themeBtn.textContent='☀️'; }
+
+// ============================================================
+// INIT
+// ============================================================
+loadState();
+loadScores();
+initRepTeamSelect();
+
+ALBUM.forEach(team => {
+  if (team.stickers.every(s => isStickerPasted(s.code))) lastCompleted.add(team.team);
+});
+
+renderStickers();
+updateStats();
+
+// ============================================================
+// ADMIN MODE — ?admin=060413
+// ============================================================
+const urlParams = new URLSearchParams(window.location.search);
+const ADMIN_PASS = '060413';
+if (urlParams.get('admin') === ADMIN_PASS) {
+  // Show config tab
+  document.getElementById('tab-btn-config').style.display = '';
+  // Show notify button
+  document.getElementById('notify-btn').style.display = '';
+  // Show a subtle indicator
+  document.querySelector('.logo').title = '🔑 Modo admin ativo';
+}
+</script>
+</body>
+</html>
